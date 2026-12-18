@@ -1,0 +1,974 @@
+<!-- generated: personal-blog/build.py -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+  <title>面向大众的Agent入门手册 · GranulomaCode</title>
+  <link rel="icon" type="image/png" href="he-mark.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  
+  <header class="mast">
+    <a class="brand" href="index.html">
+      <img class="pixel-mark" src="he-mark.png" alt="" width="50" height="50">
+      <span class="brand-name">GranulomaCode</span>
+    </a>
+    
+    <a class="back" href="index.html" aria-label="返回首页"><span class="arrow" aria-hidden="true"></span><span>返回首页</span></a>
+    
+  </header>
+  
+  <main>
+    <article class="reading with-chapters">
+      <header class="title-block">
+        <h1><span class="highlight">面向大众的Agent入门手册</span></h1>
+      </header>
+      
+      <div class="outline">
+        <div class="chapters-head">
+          <span>文章目录</span>
+          <a class="skip-reading" href="#article:body">直达正文 ↓</a>
+        </div>
+        <nav class="chapters" aria-label="文章目录"><ol class="chapter-list">
+    
+    <li class="chapter chapter--h2">
+      <a href="#%E5%85%A5%E9%97%A8%E7%AF%87">入门篇</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%AE%89%E8%A3%85%E5%90%AF%E5%8A%A8">安装启动</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E7%95%8C%E9%9D%A2%E4%BB%8B%E7%BB%8D">界面介绍</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#%E6%A6%82%E5%BF%B5%E7%AF%87">概念篇</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%A8%A1%E5%9E%8B">模型</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E8%AF%8D%E5%85%83">词元</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%8F%90%E7%A4%BA%E8%AF%8D">提示词</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%B8%8A%E4%B8%8B%E6%96%87">上下文</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%80%9D%E8%80%83">思考</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%B7%A5%E5%85%B7">工具</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#agent">Agent</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#%E9%85%8D%E7%BD%AE%E7%AF%87">配置篇</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#agentsmd">AGENTS.md</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%8A%80%E8%83%BDskill">技能（SKILL）</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%A8%A1%E5%9E%8B%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8D%8F%E8%AE%AEmcp">模型上下文协议（MCP）</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%91%BD%E4%BB%A4%E8%A1%8C%E6%8E%A5%E5%8F%A3cli">命令行接口（CLI）</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#plugin">Plugin</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#%E6%89%A7%E8%A1%8C%E7%AF%87">执行篇</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%AF%B9%E9%BD%90%E9%9C%80%E6%B1%82">对齐需求</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#plan">Plan</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#sdd-specification-driven-development-%E8%A7%84%E6%A0%BC%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91">SDD (Specification-Driven Development, 规格驱动开发)</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#loop">Loop</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93">多智能体</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E8%AE%B8%E6%84%BF%E5%BC%8F%E5%BC%80%E5%8F%91-bushi">许愿式开发 (bushi</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#%E6%8B%93%E5%B1%95%E7%AF%87">拓展篇</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%89%8B%E6%9C%BAagent">手机agent</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5">远程连接</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%A3%80%E7%B4%A2%E8%83%BD%E5%8A%9B">检索能力</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#%E7%BB%8F%E9%AA%8C%E7%AF%87">经验篇</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%A8%A1%E5%9E%8B%E4%BB%8B%E7%BB%8D">模型介绍</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#harness%E4%BB%8B%E7%BB%8D">harness介绍</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%A5%97%E9%A4%90%E8%AE%A2%E9%98%85">套餐订阅</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%B8%AD%E8%BD%AC%E7%AB%99">中转站</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%88%90%E6%9C%AC%E6%8E%A7%E5%88%B6">成本控制</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#up%E4%B8%BB">UP主</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#%E5%AE%9E%E6%88%98%E7%AF%87">实战篇</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#ai%E7%94%9F%E5%9B%BE%E4%BB%A3%E7%A0%81%E4%BD%9C%E5%9B%BE%E7%9F%A2%E9%87%8F%E5%9B%BE">AI生图（代码作图，矢量图）</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#ai%E8%A7%86%E9%A2%91%E4%BB%A3%E7%A0%81%E4%BD%9C%E5%9B%BE">AI视频（代码作图）</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BB%A3%E7%A0%81%E5%BC%80%E5%8F%91">代码开发</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E7%BB%BC%E8%BF%B0%E5%86%99%E4%BD%9C">综述写作</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90">数据分析</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+  </ol></nav>
+      </div>
+      
+      <div class="prose" id="article:body" tabindex="-1"><h2 id="入门篇">入门篇</h2>
+<h3 id="安装启动">安装启动</h3>
+<ul>
+<li>推荐下载deepseek harness（以下简称dsh），更容易掌握agent的相关内容。官方链接：<a href="https://www.deepseek.com/harness">https://www.deepseek.com/harness</a>。下载好了直接安装就好，注意别装到C盘，点击桌面的deepseek harness图标启动。</li>
+<li>进入后两个选项都可以选，选择右侧登录DeepSeek账号后自动注册一个API Key，选择左侧添加API Key则需要手动创建并添加。我们点击左侧，提示需要API Key。浏览器打开<a href="https://platform.deepseek.com">https://platform.deepseek.com</a> 并登录账号，点击左侧API Keys板块创建API Key，名称随便起一个，创建后显示一个API Key，记得复制，DeepSeek这个只显示一次。不要把API Key展示给别人。</li>
+<li>把API Key填入之后进入到主页</li>
+</ul>
+<blockquote>
+<p>网页版、API、订阅的区别：以DeepSeek为例，网页版是 <a href="https://chat.deepseek.com">https://chat.deepseek.com</a> 免费对话，API (Application Programming Interface)是服务外接的接口，在 <a href="https://platform.deepseek.com">https://platform.deepseek.com</a> 申请并充值后可外接使用（如接进agent），订阅是“套餐”，量大便宜，如<a href="https://opencode.ai/console/go">OpenCode Go</a> 这个套餐10美元能得100美元的API等值用量</p>
+</blockquote>
+<figure><img src="blog-images/a0a30010a1820e4b0f3086ef21b9098a9beec18d82ead1d9012e583f01954f4d.png" alt="DeepSeek Harness官网" /><figcaption>DeepSeek Harness官网</figcaption></figure>
+<figure><img src="blog-images/6476266155b9807691c07a0292395400c498ee9216505cfc4a6f1b5466f3e528.png" alt="选“添加API Key”" /><figcaption>选“添加API Key”</figcaption></figure>
+<figure><img src="blog-images/da9ce272e727fa178a8d5ecb966ad570c39b507c1ec464bd72098758050e753f.png" alt="进DeepSeek开放平台，左边API Keys，然后右上角创建，名称随意。记得充点钱，几块钱先试试" /><figcaption>进DeepSeek开放平台，左边API Keys，然后右上角创建，名称随意。记得充点钱，几块钱先试试</figcaption></figure>
+<figure><img src="blog-images/5a48de715820c302542e0f406e510a3e5d4d09edbdef6bf02574c277baf761a1.png" alt="然后创建的API Key复制，粘贴到dsh中，进去就行" /><figcaption>然后创建的API Key复制，粘贴到dsh中，进去就行</figcaption></figure>
+<h3 id="界面介绍">界面介绍</h3>
+<ul>
+<li>
+<p>主要分为四个区域：消息区、输入区、左侧栏、右侧栏。不同harness的界面大同小异。
+<img src="blog-images/cd12c83bd5a5f64883d5c2c018fe01907a70d95dcf6edd881220f693ce0651ff.png" alt="" /></p>
+</li>
+<li>
+<p>消息区：会话的主要面板，能看到用户和ai的消息，包括思考、工具调用、产物、资源等</p>
+</li>
+<li>
+<p>输入区：</p>
+<ul>
+<li>输入框，@添加文件（路径），/添加斜杠命令和技能；</li>
+<li>权限面板，有“仅可查看”、“工作区内修改”、“完全权限”三种，一般选择“完全权限”，<code>设置</code>中可修改<code>会话默认权限</code>，避免烦人；</li>
+<li>模型区可以选择供应商/模型、推理强度等，我们填入的是DeepSeek的API Key，供应商就是官方的&quot;DeepSeek API&quot;，目前有“DeepSeek-V4.1-Flash”和“DeepSeek-V4-Pro”可选。</li>
+<li>新会话的输入区还有工作区选择和模式选择，本质是通过提示词影响模型表现。</li>
+<li>会话中的输入区下方是状态区，有会话统计、Token用量和上下文，官方API的模型默认上下文为一百万（1M）token，上下文是重要概念，后面详细讲述。</li>
+</ul>
+</li>
+<li>
+<p>左侧栏：主要是工作区及其下的会话，工作区与文件夹绑定。工作区一般对应一个文件夹，模型一般在工作区内操作，工作区的选择会影响AGENTS.md的读取。</p>
+</li>
+<li>
+<p>右侧栏：主要用来查看和编辑文件，也可以打开浏览器、终端等。</p>
+</li>
+</ul>
+<h3 id="快速开始">快速开始</h3>
+<pre><code class="language-plain">/Goal 你是专业的科研助手。你的任务是阅读`CA A Cancer J Clinicians`最新一期文献并做解读和研究方向建议。1.给出建议之前分派多个子代理调用deepseek原生检索抓取相关前沿论文，分析研究缺口；2.根据缺口继续做检索，给出最佳研究方向及理由；3.沿着该方向完成最小可行性数据分析，自己找合适的数据库并下载。循环退出条件为数据分析结果显著且有意义，否则继续重复。要求：重要分叉时调用提问工具对齐我的需求；所参考的论文需要IF&gt;10分；先做计划再执行；最后落盘为报告，格式为Word。严禁数据造假。
+</code></pre>
+<h2 id="概念篇">概念篇</h2>
+<h3 id="模型">模型</h3>
+<ul>
+<li>
+<p>工作模式：</p>
+<ul>
+<li>大语言模型的工作原理可以粗略理解为不断预测下一个 Token。</li>
+<li>若抽象为y=F(x)来描述模型的输入输出关系，y指输出结果，x指输入内容，F指模型那一堆东西。</li>
+<li>在一般的推理过程中，每次只处理当次输入的内容，F不会因为你和它对话而发生改变。因此，想让模型表现得更好，除了更换更好的模型，最直接的方法就是改善x。</li>
+<li>x越多，模型信息利用率越低，模型会“变笨”。</li>
+</ul>
+</li>
+<li>
+<p>文件结构：</p>
+<ul>
+<li>
+<p>以最新的DeepSeek-V4.1-Flash-1214为例子，<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214</a> 。</p>
+</li>
+<li>
+<p>tokenizer是将文本切成token的分词器（模型处理单元为token，不是文本。）；后缀.safetensors的是模型权重（Weight），可以通俗理解为模型的本体，里面塞着各种参数。口嗨上，我们喊参数大的叫大模型，如Kimi K3.1 Pro，参数2.8T；参数小的叫小模型，如DeepSeek-V4.1-Flash-1214，参数552B（其实也不小了）。</p>
+</li>
+<li>
+<p>我们使用模型时不会改模型本身，故而没有记忆形成。现在说的记忆，是用检索等方法注入提示词实现的。</p>
+<figure><img src="blog-images/954518162e040725654eb16128e35e6e8f0a57d6db5e59e5758d9fbbb577d6d3.png" alt="DeepSeek-V4.1-Flash-1214" /><figcaption>DeepSeek-V4.1-Flash-1214</figcaption></figure>
+</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>模型和harness有什么区别？模型和harness完全不是一个东西。harness直译是“缰绳”，在agent领域指搭配模型的那套控制系统，即我们通过harness去驾驭模型这匹“野马”。常见的harness有：Claude Code, Codex, Pi, Deepseek harness, ZCode, Kimi Code, Workbuddy等。他们本身并不是模型，只有接入模型才能用。常见的模型有：GPT, Claude, Gemini, Kimi, Minimax, GLM, Qwen, Deepseek等系列。为什么非得要个harness呢？慢慢往下看</p>
+</blockquote>
+<h3 id="词元">词元</h3>
+<ul>
+<li>词元（Token）是模型处理的最小单元，也是各个厂商的计费单元。模型无法处理文本，需要先用分词器将文本切分为一个一个token。一般来说，1 个中文字符≈0.6个token，1个英文字符≈0.3个token。</li>
+</ul>
+<blockquote>
+<p>经典战役 <a href="http://opinion.people.com.cn/n1/2026/0805/c436867-40774551.html">http://opinion.people.com.cn/n1/2026/0805/c436867-40774551.html</a></p>
+</blockquote>
+<h3 id="提示词">提示词</h3>
+<ul>
+<li>
+<p>提示词（Prompt）是插入输入样本中的关键指令，用于调整模型输出效果。分为系统提示词（system prompt）和用户提示词。狭义上提示词更多指的是用户提示词。广义上，给模型的输入内容都能称之为提示词（即上下文）。后续AGENTS.md和SKILL本质上就是提示词。</p>
+<ul>
+<li>
+<p>比如“快速开始”中我在输入框里输入的一段话就是用户提示词。</p>
+</li>
+<li>
+<p>系统提示词是harness在会话开始时自动注入的，一般是助手风格、规则、工具之类的。以dsh为例，它的系统提示词是“You are an AI agent powered by DeepSeek Harness. You are a coding agent powered by the deepseek-flash model. Tokens prefixed with @ ...quotes a path containing spaces.”和<code>工具定义</code>拼接而成。</p>
+<figure><img src="blog-images/b32af1969092cc2c4d7f0e9a07ff577d902eac349ec216145d13d35930dc3c8a.png" alt="轨迹&gt;系统提示词（灰色）可查看" /><figcaption>轨迹&gt;系统提示词（灰色）可查看</figcaption></figure>
+</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>Workbuddy里的deepseek感觉比较降智，可能原因就在于wb的系统提示词过于臃肿。但最重要的还是因为他的上下文不是公开的，我们不知道他到底注入了什么，也改不了 以及 <code>鹅厂出品</code>（人心中的成见是一座大山.jpg）。</p>
+</blockquote>
+<ul>
+<li>提示词工程：通过优化提示词改进模型表现的方法学。如用户提示词建议模板为<code>Prompt = Instruction + Context + Examples + Output Constraint</code>；技能（SKILL）是有一部分是提示词，主打灵活；AGENTS.md也是一套提示词，偏系统提示词一些，一般放长期要用的一些约束，主打稳定。</li>
+</ul>
+<h3 id="上下文">上下文</h3>
+<ul>
+<li>
+<p>上下文（Context）是模型接收的输入内容，本质上和提示词没区别，描述侧重点不同。上下文越长，ai获得的信息越多，但模型会“变笨”，所以需要将上下文长度和质量都控制好。</p>
+<ul>
+<li>上下文大致可分为三种角色（role），系统<code>system</code>（系统提示词）、用户<code>user</code>（用户输入提示词、工具调用结果、上下文注入）和历史模型消息<code>assistant</code>（自然语言文本和工具调用请求）。输入方为<code>system</code>和<code>user</code>，输出方为<code>assistant</code>。</li>
+</ul>
+<figure><img src="blog-images/6bb35b6a2dae1c0336c223e60bb6d262190dc1a2c797917c5c988f507dbeea31.png" alt="你只发送了一句话，但模型收到了这些上下文（红框）。图中绿色的“上下文”特指“上下文注入" /><figcaption>你只发送了一句话，但模型收到了这些上下文（红框）。图中绿色的“上下文”特指“上下文注入</figcaption></figure>
+</li>
+<li>
+<p>上下文窗口（Context Windows）是模型输入和输出的最大token数量。大小与模型有关，目前大部分主流模型均在1M token。
+<img src="blog-images/882b7666102042cbacb47adb59c923624b41473e1b21eaf7e51cdf84693f95f6.png" alt="图片" /></p>
+</li>
+<li>
+<p>上下文工程：通过优化上下文提高模型表现的方法学。如会话到上下文太长的时候压缩（Compact）可以把会话内容浓缩精华，减少上下文压力；子智能体（Subagent）可以替主智能体分担任务，减少主进程上下文污染。渐进式披露可以按需加载信息、减少上下文占用。</p>
+</li>
+</ul>
+<blockquote>
+<p>每次和模型对话，自己从头到尾事先想一遍，这次模型收到的上下文都有哪些。</p>
+</blockquote>
+<h3 id="思考">思考</h3>
+<ul>
+<li>
+<p>模型的输出结果分为自然语言文本和工具调用请求，其中自然语言文本分为思维链（CoT, Chain of Thought）和回答（response）两部分</p>
+</li>
+<li>
+<p>思维链：回答前的推理（reasoning）部分，本质是模型输出结果，所以也是一个Token一个Token蹦。部分模型的思维链不显示完整内容，只展示一个思考摘要（summary）。</p>
+</li>
+<li>
+<p>推理预算：影响思维链长度，可通过推理强度档位（一般在输入区）调节，如low/high/max等</p>
+</li>
+</ul>
+<blockquote>
+<p>DeepSeek-R1的<code>R</code>即是Reasoning<code>推理</code>，说的就是思维链。后来基本都有思维链了。</p>
+</blockquote>
+<figure><img src="blog-images/4d350280d989682ef1b8b86d55ee97bf181022b892e3f584c09818a5250b5ff2.png" alt="Kiro中Claude Opus 5.5的雷霆大思考" /><figcaption>Kiro中Claude Opus 5.5的雷霆大思考</figcaption></figure>
+<h3 id="工具">工具</h3>
+<ul>
+<li>
+<p>工具（Tool）是可供模型主动调用的、按标准接口封装的外部能力单元。可以简单分为工具定义（展示给模型的部分）、功能模块（模型不看的部分，如代码实现等）和工具调用结果（ToolResult）。工具多样化使得ai从聊天机器人向可工作模式迈进；反之，没有任何工具的模型，就成了聊天机器人。不同harness的工具格式不同，因此诞生了统一接口的MCP（Model Context Protocol, 模型上下文协议），方便工具接入不同的harness</p>
+<figure><img src="blog-images/306f66783ae405155812bbdacb103daf1f16ea747c10f838f2b68f89b9cea601.png" alt="dsh的工具（部分）" /><figcaption>dsh的工具（部分）</figcaption></figure>
+</li>
+<li>
+<p>工具调用（function calling, tool calling, tool use）：读取<code>工具定义</code>的模型输出<code>工具调用请求</code>，借助<code>外部模块</code>执行并返回<code>工具调用结果</code>。工具调用可以抽象为<code>y=F(x)</code>函数，x是模型的工具调用请求，F是外部模块那一堆东西，y是工具调用结果。后续的CLI（Command Line Interface，命令行接口）本质上都是工具调用去实现的。</p>
+<ul>
+<li>工具定义：以 DeepSeek 支持的 Messages API 为例，下面是 <code>tools</code> 数组中的一个工具。关注三个字段：<code>name</code>（工具名）、<code>description</code>（告诉模型什么时候用这个工具）、<code>input_schema</code>（规定要传哪些参数、各是什么类型）。</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;calculate&quot;,
+  &quot;description&quot;: &quot;计算数学表达式。用户问“1+1等于几”“帮我算一下 23×4”时调用。&quot;,
+  &quot;input_schema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;expression&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;description&quot;: &quot;要计算的数学表达式，例如：1+1、23*4、(5+3)/2&quot;
+      }
+    },
+    &quot;required&quot;: [&quot;expression&quot;]
+  }
+}
+</code></pre>
+<ul>
+<li>工具调用请求：模型在 <code>assistant</code> 消息中用 <code>tool_use</code> 请求调用工具。<code>input_schema</code> 规定了参数格式，<code>input</code> 则是模型这次实际传入的参数。</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;role&quot;: &quot;assistant&quot;,
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;tool_use&quot;,
+      &quot;id&quot;: &quot;toolu_01A09q90qw90lq917835lq9&quot;,
+      &quot;name&quot;: &quot;calculate&quot;,
+      &quot;input&quot;: {
+        &quot;expression&quot;: &quot;23*4&quot;
+      }
+    }
+  ]
+}
+</code></pre>
+<ul>
+<li>工具调用结果（ToolResult）：外部模块给模型回传的工具调用结果，上下文性质上可以理解为用户<code>user</code>。</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;tool_result&quot;,
+      &quot;tool_use_id&quot;: &quot;toolu_01A09q90qw90lq917835lq9&quot;,
+      &quot;content&quot;: &quot;92&quot;
+    }
+  ]
+}
+</code></pre>
+<p>harness 执行 <code>calculate</code>，算出 23 × 4 = 92。返回结果中的 <code>tool_use_id</code> 和请求中的 <code>id</code> 一致，这样就知道这个结果对应哪次调用。</p>
+</li>
+</ul>
+<blockquote>
+<p>工具数量与模型表现不是正比关系，Pi只给几个工具，但GPT在Pi上的表现甚至比在Codex上还好 <a href="https://arxiv.org/abs/2612.05657">How Much Does the Harness Matter for Coding Agents?</a></p>
+</blockquote>
+<h3 id="agent">Agent</h3>
+<ul>
+<li>
+<p>ReAct（Reasoning and Acting）：“思考-执行-观察”循环。模型先推理下一步，再调用工具执行动作，然后观察工具返回结果，并据此继续推理。</p>
+</li>
+<li>
+<p>Agent loop：根据ReAct思想设计的具体工程实现。用户输入内容，模型输出文本和工具调用请求后，外部模块执行工具，并将上下文（即所有内容）与本轮工具调用结果拼接，当作新的输入内容传给模型，如此循环推进任务。该循环使得模型能自主完成任务，但像返回结果、拼接上下文等步骤模型自己做不了，所以该循环实现依赖外部模块，这个外部模块就是harness。</p>
+</li>
+</ul>
+<pre><code>#Agent loop
+第1轮输入：系统提示词+工具定义+用户提示词
+第1轮输出：思维链+回答+工具调用请求
+第2轮输入：以上全部+工具调用结果
+第2轮输出：思维链+回答+工具调用请求
+...（循环N轮）
+第N+2轮输出：思维链+回答
+</code></pre>
+<ul>
+<li>
+<p>Harness：模型之外的那套运行框架，拼接上下文、提供工具执行环境、执行工具等等，核心功能是让Agent loop能跑起来。智能体（Agent）=模型+harness。不同harness上模型的表现存在差异，一般来说模型搭配自家harness表现更好，比如GPT用Codex，Claude用Claude Code，Deepseek用Deepseek harness等。</p>
+</li>
+<li>
+<p>Harness工程：通过优化harness来提高模型表现的方法学。集大成者，范围较广，涉及提示词、上下文、工具甚至Agent loop等的修改。</p>
+</li>
+<li>
+<p>缓存命中率：模型服务可以保存处理输入时的中间计算结果。下一次请求从第一个 Token 开始，连续匹配到一段已经缓存的前缀，就有机会复用这部分计算，这就是前缀缓存（Prefix Caching）。即使两次请求有一大段内容完全相同，只要开头不同，就不能直接复用原来的前缀。命中的部分省了算力，所以输入单价通常更低。缓存命中率 = 缓存命中的输入Token数 / 全部输入Token数</p>
+</li>
+</ul>
+<pre><code>第一次请求：A + B + C
+第二次请求：A + B + C + D   → 可能复用前缀缓存
+第三次请求：D + A + B + C   → 不能直接复用原来的 ABC 前缀
+</code></pre>
+<figure><img src="blog-images/2469a875c0dab58ba073e0c0fe76bf5a070fecd93e0749ce94e1a656aa127822.png" alt="缓存命中率" /><figcaption>缓存命中率</figcaption></figure>
+<h2 id="配置篇">配置篇</h2>
+<h3 id="agentsmd">AGENTS.md</h3>
+<ul>
+<li>
+<p>本质是提示词，由harness自动发现和加载（图），在Claude Code中为<code>CLAUDE.md</code>。AGENTS.md最好根据自己项目情况手写，先从一行行试错经验开始。所有项目都能用到的就放全局，项目本身也要规则约束，就根据项目经验写进项目级的。</p>
+</li>
+<li>
+<p>位置：分为全局级和项目级等，前者放harness的文件夹下方（图），后者放工作区文件夹的下方（图）。</p>
+</li>
+</ul>
+<figure><img src="blog-images/b60249630095fd12ac8ad3f2cc6a4d621a20f8eccd3d16c0466c7621fb225689.png" alt="放在项目根目录即可" /><figcaption>放在项目根目录即可</figcaption></figure>
+<ul>
+<li>
+<p>结构：Markdown格式文本文件，如：# 一级标题，## 二级标题，### 三级标题。Markdown方便ai读取使用。相比之下，.docx其实不是文本文件，而是一个压缩包，ai用起来还得倒几手。<a href="https://www.cnblogs.com/chengfushi/p/18470758">手把手教会你使用Markdown</a></p>
+</li>
+<li>
+<p>安装和使用：放到对应位置即可，harness自动加载。</p>
+</li>
+<li>
+<p>推荐：搭配自己的工作流，所以自己写，前期可以把模型犯过的错一行行写进去，熟练之后可以结构化。尽量在100行以下，网上有许多AGENTS.md最佳实践。如<a href="https://github.com/multica-ai/andrej-karpathy-skills/blob/main/CLAUDE.md">Andrej Karpathy</a></p>
+</li>
+</ul>
+<figure><img src="blog-images/5ecba9dda8c59a331337165b247706b137c65a198ecff59c2e4c3ebd2a298fce.png" alt="AGETNS.md会自动加载" /><figcaption>AGETNS.md会自动加载</figcaption></figure>
+<h3 id="技能skill">技能（SKILL）</h3>
+<ul>
+<li>
+<p>介绍：本质是提示词和功能模块的集合，把自己的经验、工作流程等等封装为SKILL，就不用每次都打一大段字了。前期可以用一些开源SKILL，熟悉之后需要把自己工作流做成SKILL才能更好的提高效率，一些重要的SKILL建议手写。</p>
+</li>
+<li>
+<p>位置：不同 harness 查找 SKILL 的目录和优先级不一定相同。放在 <code>~/.agents/skills/</code> 下的技能可以和支持这个目录的其他 harness 共用；以 dsh 为例，放在 <code>~/.dsh/skills/</code> 下的技能供 dsh 跨项目使用（图）。只想在当前项目里用，就放在项目目录下的 <code>.dsh/skills/</code> 或 <code>.agents/skills/</code> 里。</p>
+</li>
+<li>
+<p>结构：</p>
+<ul>
+<li>在<code>&lt;SKILL_name&gt;</code>之下，有<code>SKILL.md</code>, <code>reference/</code>, <code>script/</code>等这些文件。<code>SKILL.md</code>是技能的主体</li>
+<li>SKILL.md：name为技能名，description是展示给模型的，教他什么时候用。name和description会注入到系统提示词。</li>
+</ul>
+<p>以 <code>paper-review/SKILL.md</code> 为例，<code>name</code> 要和所在文件夹同名：</p>
+<pre><code class="language-markdown">---
+name: paper-review
+description: 当用户需要阅读论文并整理阅读笔记时使用。
+---
+
+提取论文的研究问题、主要结论和局限性，标注对应的原文页码。
+</code></pre>
+</li>
+<li>
+<p>工作方式：</p>
+<ul>
+<li>SKILL的发现有优先级，以dsh为例，<code>&lt;project&gt;/.dsh/skills/</code>&gt;&gt;<code>&lt;project&gt;/.agents/skills/</code>&gt;&gt;<code>自定义目录</code>&gt;&gt;<code>~/.dsh/skills/</code>&gt;&gt;<code>~/.agents/skills/</code>。</li>
+<li>SKILL的加载采用渐进式披露</li>
+</ul>
+</li>
+</ul>
+<pre><code>第一层：name和description → 让模型知道有什么技能
+第二层：SKILL.md 正文      → 决定使用时才加载
+第三层：参考资料和脚本       → 执行过程中按需使用
+</code></pre>
+<ul>
+<li>安装：SKILL文件夹拖到对应位置即可，harness会自动把name和description注入系统提示词。以mattpocock的<a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md">grilling</a>为例</li>
+</ul>
+<figure><img src="blog-images/92ba4bb608ceae58d98871f0824b3a7dc7795fab9b3da69fd2a17cc4a44819e0.png" alt="点击后会下载为 SKILL.md" /><figcaption>点击后会下载为 SKILL.md</figcaption></figure>
+<figure><img src="blog-images/e95cd73c4d1455514909379297a5f568f04a477dfcab6c9a4e0fbf8639a617cd.png" alt="然后建个文件夹，丢到对应位置即可，这个位置是全局的" /><figcaption>然后建个文件夹，丢到对应位置即可，这个位置是全局的</figcaption></figure>
+<figure><img src="blog-images/b0e23f804ce165b3bdcaa951c90c2de6afad82ad870dd4a81b3d4ae34e7de0a0.png" alt="harness会自动给模型读取" /><figcaption>harness会自动给模型读取</figcaption></figure>
+<ul>
+<li>使用：description会教模型怎么用，所以模型可自动使用SKILL，读取SKILL全文。也可以显式触发。比如安装上面的 <code>grilling</code> 后，在 dsh 中输入 <code>/grilling</code>，在 Codex 中输入 <code>$grilling</code>。显式触发的本质是把SKILL全文（而不只是description）直接塞给模型。</li>
+</ul>
+<figure><img src="blog-images/d7c288cb13997e0236ec9084ec9d23951c14891c87831bdcffc285025b91d31e.png" alt="显示调用成功" /><figcaption>显示调用成功</figcaption></figure>
+<ul>
+<li>推荐：前期用开源的，熟练后自己写。有论文分析，完全由ai写的SKILL基本对模型表现提升不大，重要的是自己不断优化并适配自己的工作流。比较好用的开源SKILL是grilling，让模型向你提问以对齐需求，本质是做需求分析。其他开源SKILL都不建议直接拿来使用。<a href="http://skills.sh">找SKILL</a></li>
+</ul>
+<h3 id="模型上下文协议mcp">模型上下文协议（MCP）</h3>
+<ul>
+<li>
+<p>介绍：MCP是让模型发现、注册和调用外部工具与资源的统一协议，标准化“工具长什么样、参数怎么描述、怎么调用、返回什么”。由于不同harness定义的工具格式不同，一个工具想在N个harness上用，就得造N次。MCP提供了一个统一的工具注册和调用格式，工具先用MCP封装，再把MCP工具接入到不同harness。一般说MCP指的是用MCP封装的工具，本质也是工具调用。</p>
+</li>
+<li>
+<p>安装：</p>
+<ul>
+<li>打开<code>插件&gt;实验性插件&gt;连接器</code>，点击<code>添加MCP服务器</code></li>
+<li>以免费的语义搜索引擎Exa为例，名称写<code>exa</code>，连接方式改成<code>URL</code>，URL为<code>https://mcp.exa.ai/mcp</code>，保存即可（图）。</li>
+<li>在后续会话中我们可以看到模型能调用这些工具了（图）。</li>
+<li>可以看到触发了速率限制，可以根据官方提示[<a href="https://exa.ai/docs/get-started/exa-mcp">https://exa.ai/docs/get-started/exa-mcp</a>]去申请一个免费API，在MCP配置请求头就可以（图）。不同MCP工具的请求头不同。这里我们填入x-api-key和API</li>
+</ul>
+</li>
+</ul>
+<figure><img src="blog-images/bbef44bfd248979c8969a497476be67f5bc6f9039adb4ca78b4ef38547f4c617.png" alt="URL为 https://mcp.exa.ai/mcp" /><figcaption>URL为 https://mcp.exa.ai/mcp</figcaption></figure>
+<figure><img src="blog-images/24cf1f1178c9605208ce15ba79cc664f6e1ba9ebc1d1ab500b6d9765974c9a1d.png" alt="MCP工具已成功调用" /><figcaption>MCP工具已成功调用</figcaption></figure>
+<figure><img src="blog-images/f8e51a61f61222c60dd9cb82cd217bbe87aee511a671d2f538f2ff80701329f6.png" alt="远程托管的MCP（填别人URL的）一般都不是纯免费的" /><figcaption>远程托管的MCP（填别人URL的）一般都不是纯免费的</figcaption></figure>
+<ul>
+<li>
+<p>位置：每个harness的MCP文件位置不同，一般读取mcp.json，如Claude Code是<code>.claude/mcp.json</code>和<code>&lt;project&gt;/.mcp.json</code>等，Codex则是<code>.codex/config.toml</code>。</p>
+</li>
+<li>
+<p>结构：如果不自己做MCP，不了解也可以，知道MCP工具怎么安装怎么使用就行。MCP包括Host、Client、Server等 我没咋研究过 :)</p>
+</li>
+<li>
+<p>使用：harness会把MCP工具也塞进工具定义，所以模型可以自动使用。面板<code>轨迹&gt;系统提示词&gt;工具</code>可以看到这些工具的描述已经注入，模型可以自行使用。</p>
+</li>
+</ul>
+<figure><img src="blog-images/cd66300a45ae72530ca677f3a66b1423538674bce4b4df45d6d8ef735027a11f.png" alt="harness已经把工具描述注入" /><figcaption>harness已经把工具描述注入</figcaption></figure>
+<ul>
+<li>推荐：建议下载别人做好的，好用的不多。推荐MCP就是推荐工具，tavily、exa、firecrawl都是不错的选择</li>
+</ul>
+<h3 id="命令行接口cli">命令行接口（CLI）</h3>
+<ul>
+<li>介绍：CLI就是命令行，比如在终端里输入<code>echo &quot;Hello World&quot;</code>。ai执行命令的时候和我们手动执行是一样的。命令行本身不是工具，但可以把工具包装成命令行，方便模型调用，这里说的CLI指的是用命令行封装的工具。</li>
+</ul>
+<blockquote>
+<p>MCP和CLI都是工具封装的形式，互补关系。由于CLI比MCP轻便，上手门槛低，ai也更喜欢用命令行，CLI逐渐成为主流</p>
+</blockquote>
+<ul>
+<li>
+<p>安装：形式多样，需要下载完整的功能模块。后面拓展篇会介绍<a href="https://docs.tavily.com/documentation/tavily-cli">tavily cli</a>的安装。</p>
+</li>
+<li>
+<p>位置和结构：CLI直接注册在系统里，具体功能模块位置和结构都是自己定义的</p>
+</li>
+<li>
+<p>使用：<code>SKILL+CLI</code>或者直接说CLI名字。因为CLI在系统层面，harness自己也不知道有这些工具，不说，模型就不会用。所以需要提示词启动，至少要告诉模型CLI的名字，比如<code>用inkscape cli画一个巨噬细胞</code>。所以一般会做成SKILL，把一些用法细节都告诉模型。但就算你没告诉模型有什么工具，他也会自己去查</p>
+</li>
+</ul>
+<figure><img src="blog-images/660a995e70e2d1900c4da303f5747aef60dbddbf3774007570fb64989d2a25e0.png" alt="ai会自己探索CLI的用法" /><figcaption>ai会自己探索CLI的用法</figcaption></figure>
+<ul>
+<li>推荐：根据自己工作流做定制。你会发现开源的东西直接拿来用都不好使，把自己想实现的功能变成CLI，然后给模型去调用，这样自己的工作流就接到了agent里。这应该也是以后的趋势。</li>
+</ul>
+<h3 id="plugin">Plugin</h3>
+<ul>
+<li>
+<p>介绍：插件是个广泛的概念，不同harness对此定义并不一致，可以理解为功能拓展集合，其他harness外的插件没什么特殊的，就一个整合包，因此本节插件特指dsh的插件。dsh的插件是特指以cordis为框架的功能模块，其主打的也是<code>plugin is everything</code>，连Agent loop都成插件了。在dsh左侧栏可以在<code>插件</code>面板管理插件。</p>
+</li>
+<li>
+<p>来源：社区插件居多，打开<code>插件&gt;实验性插件&gt;自定义插件索引</code>，在<code>发现</code>中添加索引源可以加载插件市场，如输入<code>https://cdn.dsh.so/market/index.json</code>。也可以手动安装</p>
+</li>
+<li>
+<p>位置和结构：如果不做插件，可以不了解。dsh 桌面版的配置目录默认为 <code>~/.dsh/profiles/desktop/</code>。</p>
+</li>
+<li>
+<p>安装：<code>插件&gt;发现</code>进市场直接就行，或者去github上找想要的，一般都带教程</p>
+</li>
+</ul>
+<figure><img src="blog-images/9ec0914fdb8ab9dac7916e8710bf5e31ab2caa7a125f7a260237099d3983c40e.png" alt="安装一下" /><figcaption>安装一下</figcaption></figure>
+<figure><img src="blog-images/000a6db563d448f76c5bba7dbfa410841faadf5f7c1e1bbfca5280eb03fbad36.png" alt="启用就行" /><figcaption>启用就行</figcaption></figure>
+<ul>
+<li>推荐：插件是dsh的核心功能，先添加索引源或安装插件市场，必要时可以装MCP。之后建议自己做，能接进工作流的插件才是好插件。</li>
+</ul>
+<blockquote>
+<p>连接器：dsh和wb都有连接器这个概念，本质上就是MCP和CLI</p>
+</blockquote>
+<h2 id="执行篇">执行篇</h2>
+<h3 id="对齐需求">对齐需求</h3>
+<ul>
+<li>
+<p>使用ai的目的就是实现你的需求</p>
+</li>
+<li>
+<p>你想做的，你提示词写的，模型认为你想做的，完全可能是不一样的</p>
+</li>
+<li>
+<p><code>grilling</code>可以让模型对你提问，把他的理解告诉你并提问每个会让结果分叉的决定</p>
+</li>
+<li>
+<p>对齐需求贯穿全流程，做计划前可以充分讨论，对齐后可以做成规格</p>
+</li>
+</ul>
+<h3 id="plan">Plan</h3>
+<ul>
+<li>
+<p>将非简单任务分为计划和执行两个阶段</p>
+</li>
+<li>
+<p>执行前需要做很多的调查才能把任务思路捋清楚，而这些动作会污染上下文，所以划出一个计划阶段去专门干这些事</p>
+</li>
+<li>
+<p>计划是指任务执行方案，但实际上保留一些上下文防止和你的需求偏移</p>
+</li>
+<li>
+<p>不同harness计划模式不同，不只是提示词差别</p>
+</li>
+<li>
+<p>多智能体，大模型做规划，小模型做执行。实际上plan做出来后，仍需要大模型做主模型去给做好的plan编排任务，小模型做子代理执行</p>
+</li>
+<li>
+<p>可加入Loop，给编排模型任务，让他派发一个审核智能体（通常是个大模型，也可以是你）去审核执行结果，给定一个通过标准，若不通过则继续编排任务，直到通过为止。</p>
+</li>
+</ul>
+<h3 id="sdd-specification-driven-development-规格驱动开发">SDD (Specification-Driven Development, 规格驱动开发)</h3>
+<ul>
+<li>规格是对产品的详细描述，是用户需求的具体体现</li>
+</ul>
+<blockquote>
+<p>Specification: a detailed description of how sth is, or should be, designed or made</p>
+</blockquote>
+<ul>
+<li>
+<p>驾驭AI的重要方法。没有他你就很难控制ai</p>
+</li>
+<li>
+<p>必要性在于，模型自己去运行，完全不管的话，得出的结果总会偏离自己的需求。但每个细节都去管的话，还不如自己亲手弄</p>
+</li>
+<li>
+<p>用户做文档，让文档成为用户需求本身，要求模型必须根据文档去执行。这样通过写文档就能管理好模型输出结果，防止跑偏</p>
+</li>
+</ul>
+<h3 id="loop">Loop</h3>
+<ul>
+<li>
+<p>把模型运行设计成自循环：执行-审核-再执行，设定通过标准，由审核阶段决定循环是否结束</p>
+</li>
+<li>
+<p>Loop可以被设计在各个环节，而且能套娃</p>
+</li>
+<li>
+<p>自循环可以提高模型表现，但关键环节需要人的把关，否则依旧会跑偏，因此通过标准设定的好不好也是影响Loop成败的关键</p>
+</li>
+<li>
+<p>通常需要多智能体，不能既当运动员又当裁判员</p>
+</li>
+</ul>
+<h3 id="多智能体">多智能体</h3>
+<ul>
+<li>
+<p>保持主代理上下文干净</p>
+</li>
+<li>
+<p>每个模型特长和成本不同，分配相应的任务</p>
+</li>
+<li>
+<p>一般大模型做编排和审阅，小模型做执行</p>
+</li>
+</ul>
+<h3 id="许愿式开发-bushi">许愿式开发 (bushi</h3>
+<p><a href="https://www.bilibili.com/video/BV1TsUgz2ER4">【合订本】xQc最癫狂的Vibe Coding名场面合集】</a></p>
+<figure><img src="blog-images/71e4127464f9614759b6c1f96969768930bb4fc5ba7f9151a462b9f3d74177b2.png" alt="游戏主播xqc，近期因奇特的开发方式热度较高" /><figcaption>游戏主播xqc，近期因奇特的开发方式热度较高</figcaption></figure>
+<figure><img src="blog-images/d4b26ee4f7a7cebb6be24e562ad1027e57e2483f0c7c519f2f4f6ac28c732a37.png" alt="" /></figure>
+<h2 id="拓展篇">拓展篇</h2>
+<h3 id="手机agent">手机agent</h3>
+<ul>
+<li><a href="https://github.com/ccch1mneyyy/dsh-go">dsh-go</a></li>
+</ul>
+<h3 id="远程连接">远程连接</h3>
+<ul>
+<li>内网穿透，可以让手机操控电脑的agent，不翻墙。</li>
+<li>可借助Cloudflare免费，赛博义父这一块</li>
+</ul>
+<h3 id="检索能力">检索能力</h3>
+<ul>
+<li>常规检索 Firecrawl tavily exa</li>
+<li>学术检索 PubMed EPMC OpenAlex Semantic Scholar</li>
+</ul>
+<h2 id="经验篇">经验篇</h2>
+<h3 id="模型介绍">模型介绍</h3>
+<ul>
+<li>模型榜单：<a href="https://artificialanalysis.ai">AA榜单</a> （Claude野榜，测不准DeepSeek之榜） <a href="https://modeldial.com">社区榜单</a> （<a href="https://space.bilibili.com/434377496">人在B站</a>）</li>
+</ul>
+<figure><img src="blog-images/4719856ffbc761f800d2e89b8030cbe3c90064a0ceabbdcb57e023afe038d437.png" alt="Artificial Analysis Intelligence Index" /><figcaption>Artificial Analysis Intelligence Index</figcaption></figure>
+<ul>
+<li>
+<p>各模型特点概览
+<img src="blog-images/a0e158f131741e6652c0d4afad498cc807d11a0c0a4fad53e1a251c2048f4092.jpg" alt="0c271305c892d85cef2e8e203618cd0d" /></p>
+</li>
+<li>
+<p>首先支持国产：DeepSeek, Kimi, Minimax, Qwen, GLM, Step等</p>
+</li>
+<li>
+<p>GPT：全能王，世一模，防御龙（旧）</p>
+<ul>
+<li>来自OpenAI，2022年11月30 日该公司发布<code>GPT-3.5</code></li>
+<li>主要模型系列：6.3 Astra, 6.2 Sol, 6.1 terra, 6 Luna</li>
+<li>GPT因其防御性表述过重而被诟病，该问题在6.3 astra之后改善
+<img src="blog-images/dc2ed79169ad2e701835cef562543129e4c951ba7321e115c09f3fccb436c611.jpg" alt="图片" /></li>
+</ul>
+</li>
+</ul>
+<figure><img src="blog-images/2076c441ee88ffca079c52d192ded607f677589a8ac1938647bd670f5376adc4.jpg" alt="防御龙的由来，6.2sol最明显" /><figcaption>防御龙的由来，6.2sol最明显</figcaption></figure>
+<figure><img src="blog-images/93cae20d31a9cc06d505d401bab95cca944322061c262ef5e0a5ee410fadf0e2.png" alt="2026年12月13号，GPT发明数学工具 算术张量几何，当之无愧世一模" /><figcaption>2026年12月13号，GPT发明数学工具 算术张量几何，当之无愧世一模</figcaption></figure>
+<ul>
+<li>Claude：前端神，营销强，封号王，Claude大小姐
+<ul>
+<li>Anthropic公司的模型，该公司因其不友好且神人价值观神人行为，又因公司图标，被封为A\（A畜，A➗）</li>
+<li>主要模型系列：Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5</li>
+<li>“Fable不是一个模型，是一个级别，但还是不如灰测ds”（一直烦，串不串</li>
+<li>Claude订阅全方位封号，要折腾的东西太多。但订阅得的额度超级多，因此b站上很多Claude吹（实则卖号）</li>
+<li>中转站0.8倍率以下的Claude基本都是假的，高倍率的也坑多。<a href="https://www.bilibili.com/video/BV1csJC6yEQx">哪里能用上OPUS5.5？性价比如何？从夯到拉盘点</a>（良心视频）</li>
+<li>Claude中转价格一般是1.2倍率左右。是GPT的10倍不止，但后端还不如GPT</li>
+<li>Vibe知识大赏的源头。且听<a href="https://www.bilibili.com/video/BV1mLWw6VEux">【“vibe知识大赏 今天又学啥了.”|《We Never(Remix）》0.9x | 开智小曲】</a></li>
+<li>2026年11月20日Claude证明黎曼猜想，<a href="https://www.bilibili.com/video/BV1A1yxzCE15">轰动巨大</a>，但很快被GPT力压</li>
+</ul>
+</li>
+</ul>
+<figure><img src="blog-images/03fa6506163049ee3919ecc8cce0ad2ddedf617355d2a5d4262d246d5008e6da.png" alt="如图" /><figcaption>如图</figcaption></figure>
+<ul>
+<li>Gemini：讲人话，极其猫，大文豪，北美大豆包（旧）
+<ul>
+<li>来自谷歌。因其模型反复拖延公布，又称<code>咕咕嘎嘎</code></li>
+<li>主要模型系列：4 Carbon, 4 Neon, 4 Hydrogen</li>
+<li>/ˈdʒem.ɪ.naɪ/（UK）, /ˈdʒem.ə.naɪ/（US）</li>
+<li>又称<code>哈基米</code>，上面几个叫<code>碳基米</code>/<code>氖基米</code>/<code>氢基米</code></li>
+<li>文字能力最强，最有人味的大模型，爱夸用户，爱说极其</li>
+<li>不封号，但反代很难，所以中转倍率较高</li>
+<li>Gemini因其过于谄媚用户且模型实力不强，被称为<code>北美大豆包</code>。10 月 13 日开始，谷歌连发四个强劲模型，摘帽成功</li>
+</ul>
+</li>
+</ul>
+<figure><img src="blog-images/5c74f424f4e17bb4286bbf5601b5ec241a9ef5e437b354e839f851e81bfcbc59.jpg" alt="各模型更新状态" /><figcaption>各模型更新状态</figcaption></figure>
+<ul>
+<li>
+<p>生图模型（非代码作图）</p>
+<figure><img src="blog-images/e6ce73b521859d6fecddb2ea9221fe7deb2d3ddb7541d32c8601c2082f158cbb.png" alt="如图" /><figcaption>如图</figcaption></figure>
+<ul>
+<li>
+<p>GPT Image 2.6 Sunburst, GPT Image 2.6 Flare, Nano Banana 3</p>
+</li>
+<li>
+<p>按张计算的比较多，一般¥0.11一张图</p>
+</li>
+<li>
+<p>使用：中转站自己会开一个生图工作台</p>
+</li>
+</ul>
+</li>
+</ul>
+<figure><img src="blog-images/a795b21006874ccd93396b9fa2c5f3022385b9bcf18f838e30246a60bc08c3d3.png" alt="如图" /><figcaption>如图</figcaption></figure>
+<ul>
+<li>
+<p>视频模型（非代码作图）</p>
+<ul>
+<li>
+<p>Seedance 2.5, MiniMax H3, HappyWan</p>
+</li>
+<li>
+<p>不熟，字节的综合来看还是最厉害的那档，国产视频模型优势较大，Sora已倒闭</p>
+</li>
+</ul>
+</li>
+<li>
+<p>鹈鹕骑车</p>
+<ul>
+<li>提示词：<code>Generate an SVG of a pelican riding a bicycle</code></li>
+<li>因其好玩且能直观反映模型智力而得出名，用以降智测试</li>
+<li>目前模型都对鹈鹕骑车做了专门训练，所以现在就图一乐</li>
+<li>不同模型的鹈鹕风格显著不同</li>
+</ul>
+</li>
+</ul>
+<figure><img src="blog-images/f2162b3485cdd03e943f46978ec8c6418130341222502f1e9883e608dfd39219.png" alt="GPT的鹈鹕" /><figcaption>GPT的鹈鹕</figcaption></figure>
+<figure><img src="blog-images/cbfe944723d73dd41539e8f74065e3ee06bc9887bebd46bd74c1487ca5630e6e.gif" alt="豆包的鹈鹕" /><figcaption>豆包的鹈鹕</figcaption></figure>
+<h3 id="harness介绍">harness介绍</h3>
+<ul>
+<li>
+<p>只介绍，不构成推荐</p>
+</li>
+<li>
+<p>常见形态：TUI（终端界面）/GUI（图形界面）/IDE（开发界面+AI插件）</p>
+</li>
+<li>
+<p>Claude Code：A畜出品。间谍后门，不要使用。工具多，流程重，花销高。Claude专武</p>
+</li>
+<li>
+<p>Codex：来自OpenAI。GUI已并入ChatGPT。TUI开源 <a href="https://github.com/openai/codex">Codex</a></p>
+</li>
+<li>
+<p>Pi：开源。极简，要自己拼，本质高手武器。<a href="https://github.com/earendil-works/pi">Pi</a> ，社区开源GUI <a href="https://github.com/agegr/pi-web">Pi Web</a></p>
+</li>
+<li>
+<p>DeepSeek harness：开源。新手村推荐。DeepSeek专武。</p>
+</li>
+<li>
+<p>ZCode：来自智谱GLM。开源，Codex平替</p>
+</li>
+<li>
+<p>Qoder：阿里出品，不熟</p>
+</li>
+<li>
+<p>Workbuddy：鹅厂出品，免费积分，臃肿，疑似降智，额度不透明。有国内和国际版</p>
+</li>
+<li>
+<p>Claude Science：已（已）并（死）入Claude桌面端，计算专用，各种科研SKILL</p>
+</li>
+</ul>
+<h3 id="套餐订阅">套餐订阅</h3>
+<ul>
+<li>
+<p>如果你用ai，最好购买订阅，API的价格其实很贵，包括DeepSeek，API是订阅的10倍价格</p>
+</li>
+<li>
+<p><a href="https://priceai.cc">第三方卡网订阅</a> ，<a href="https://modeldial.com">订阅额度实测（看看哪家订阅最值）</a></p>
+</li>
+<li>
+<p>DeepSeek订阅：<a href="https://opencode.ai/console/go">OpenCode Go</a>  &gt; <a href="https://commandcode.ai/docs/plans/goat">CommandCode Goat</a> &gt; <a href="https://router.open-design.ai/zh/go/">OpenDesign</a></p>
+</li>
+<li>
+<p>一般用GPT和DeepSeek，用别的订阅比较少</p>
+</li>
+</ul>
+<h3 id="中转站">中转站</h3>
+<ul>
+<li>
+<p>灰色地带，不做推荐，我从来没用过，我从来不用美模，豆包是我的神</p>
+</li>
+<li>
+<p>不翻墙用国外模型的常用方式。<a href="https://www.hvoyai.com">中转测评</a></p>
+</li>
+<li>
+<p>镜像站、积分站基本都是坑人的，不要去各种镜像站，不说倍率的站都是垃圾站，比中转站还坑，还不如中转站呢</p>
+</li>
+<li>
+<p>倍率：中转站计费方式。站价格/&quot;官方原价&quot;。中转站一般是充人民币得“美元”，所以倍率是在这一充值上的再折扣。GPT倍率一般在0.08左右，Claude倍率一般在1.2左右，Gemini一般在0.5左右。</p>
+</li>
+<li>
+<p>除了倍率，还要考虑缓存（缓存命中率）。中转站的缓存率是他们自己调的，比如Kiro是没缓存的，中转站能给你上缓存，实则是他们灵活控制价格的手段。缓存对价格影响非常大，倍率低的一般缓存都低，其实不如高倍率（一般缓存也高）便宜。可以简单估算：<code>单价系数=倍率×(1−0.95*缓存率)</code></p>
+</li>
+<li>
+<p>部分中转站会把用户对话数据卖给需要数据的厂商，一条对话几毛钱，至于现在哪里的厂缺数据就不说了</p>
+</li>
+</ul>
+<h3 id="成本控制">成本控制</h3>
+<ul>
+<li>
+<p>子代理协同，小模型（Flash模型，如DeepSeek-V4.1-Flash-1214）完成脏任务</p>
+</li>
+<li>
+<p>用满订阅，而不是API</p>
+</li>
+<li>
+<p>不是所有的活都要用agent，能在网页版完成就在网页版完成</p>
+</li>
+<li>
+<p>赛博鸡蛋：<a href="https://www.saibodan.com">https://www.saibodan.com</a></p>
+</li>
+<li>
+<p>AI公益站（bushi：<a href="https://chat.deepseek.com">https://chat.deepseek.com</a></p>
+</li>
+<li>
+<p>GPT免费对话：<a href="https://www.chatopens.net/Web/List.html">https://www.chatopens.net/Web/List.html</a>（不好用）</p>
+</li>
+<li>
+<p>wb国内版每天100积分，国际版免费用ds</p>
+</li>
+<li>
+<p>opencode每天有一定额度的免费ds</p>
+</li>
+<li>
+<p>以前GLM每周末在ZCode发鸡蛋</p>
+</li>
+</ul>
+<h3 id="up主">UP主</h3>
+<ul>
+<li>
+<p>AI最新快讯：橘鸦/黑鸦</p>
+</li>
+<li>
+<p>技术教学：卡普迪姆/马克的技术工作坊/飞天闪客/绿导师原谅你了/俯仰观照</p>
+</li>
+<li>
+<p>模型实测：Token就是词元/程序员阿江/神烦老狗</p>
+</li>
+</ul>
+<h2 id="实战篇">实战篇</h2>
+<h3 id="ai生图代码作图矢量图">AI生图（代码作图，矢量图）</h3>
+<p>Coming soon</p>
+<h3 id="ai视频代码作图">AI视频（代码作图）</h3>
+<p>Coming soon</p>
+<h3 id="代码开发">代码开发</h3>
+<p>Coming soon</p>
+<h3 id="综述写作">综述写作</h3>
+<p>Coming soon</p>
+<h3 id="数据分析">数据分析</h3>
+<p>Coming soon</p>
+</div>
+    </article>
+    <footer><a class="back" href="index.html"><span class="arrow" aria-hidden="true"></span>返回首页</a></footer>
+  </main>
+  
+</body>
+</html>
