@@ -85,6 +85,7 @@ button, input, select, textarea, pre, code { font-family: inherit; }
 /* 首页：整行可点击，最新文章旁放切片点阵。 */
 .catalog { list-style: none; padding: 0 0 3rem; }
 .entry {
+  -webkit-tap-highlight-color: transparent;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -106,18 +107,32 @@ button, input, select, textarea, pre, code { font-family: inherit; }
   position: absolute;
   inset: 0 -.55em;
   z-index: -1;
+  pointer-events: none;
   background: var(--eosin);
   opacity: 0;
+  transform: scaleX(.78);
 }
-.entry:is(:hover, :focus-visible, :active) .read { color: var(--paper); }
-.entry:is(:hover, :focus-visible, :active) .read::after { opacity: 1; }
-.entry:is(:hover, :focus-visible) :is(.details, .stain) { filter: brightness(.88); }
-.entry:not(.lead):is(:hover, :focus-visible) .highlight { background-size: min(100%, 3.8em) 24%; }
-@media (prefers-reduced-motion: no-preference) {
-  .entry :is(.details, .stain) { transition: transform .2s ease-out, filter .2s ease-out; }
+.entry:focus-visible .read { color: var(--paper); }
+.entry:focus-visible .read::after { opacity: 1; transform: scaleX(1); }
+.entry:focus-visible :is(.details, .stain) { filter: brightness(.88); }
+.entry:not(.lead):focus-visible .highlight { background-size: min(100%, 3.8em) 24%; }
+@media (hover: hover) {
+  .read:hover { color: var(--paper); }
+  .read:hover::after { opacity: 1; transform: scaleX(1); }
+  .entry:hover :is(.details, .stain) { filter: brightness(.88); }
+  .entry:not(.lead):hover .highlight { background-size: min(100%, 3.8em) 24%; }
+}
+@media (any-pointer: coarse) {
+  .entry:active h2 { color: var(--berry); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .entry:hover :is(.details, .read, .stain) { transform: translate(4px, -3px); }
-  .entry .read { transition: transform .2s ease-out, color .16s ease-out; }
-  .read::after { transition: opacity .16s ease-out; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entry:not(:active) h2 { transition: color .12s ease-out; }
+  .entry :is(.details, .stain) { transition: transform .2s ease-out, filter .2s ease-out; }
+  .entry .read { transition: transform .2s ease-out, color .24s ease-in-out; }
+  .read::after { transition: opacity .28s ease-in-out, transform .28s ease-out; }
 }
 .details p { margin-top: .85rem; max-width: 42rem; color: var(--muted); font-size: 1.08rem; line-height: 1.85; }
 .home-quote { padding-inline-start: 1.3em; text-wrap: balance; }
