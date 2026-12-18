@@ -4,15 +4,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'sha256-YhDaF2OhXJxbsIKtvwjN5m4t/JGj9gKnQa81qXDdai8='; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+  
+  
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'sha256-5sI1l09mccbJD63sZ+UxPKyE4O8mTtGD3Swy3ESMexA='; font-src data:; img-src 'self' file: data:; script-src 'sha256-W/iYjDTWnYnA7bx/FqjKIm3QEgOToz/ttSQxhG31Crs='; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>GranulomaCode</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAA10lEQVR42u2ZsRHCMBAEJUpSC27CCV04UgGO6IKEJmhBLUEK5sGH/61hmN3MHlmaC1b/knMSGcp0e3y+tlO23qVghjKdF2scrXGH9CcQBHYiWzJ5xLbma2N9+rZc5hy9eeAIQWBd9s3SWRKr76I7ChwhCKzIrg70SNzGWhfjZs98yE4QCJLdkukLEaUztrqhvKnsL2vgCEFgQxuvVmfPwp4qTmUnCOx4Zu/RsnNBRxD40Ta+x2WcelTAEYJA0AWdp+r2+EePIwSBINnVChstsTofjhAEPnMH1I7UR2pD46MAAAAASUVORK5CYII=">
-  <style>:root {
+  <style>/* GranulomaCode 专用的本地点阵字形，内嵌以便 file:// 阅读。 */
+@font-face {
+  font-family: 'Granuloma Pixel';
+  src: url(data:font/woff;base64,d09GRgABAAAAAAQEAAoAAAAABmAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAADgAAABgR/tGiWNtYXAAAAG8AAAAVAAAAGwBxAJAZ2x5ZgAAAiwAAAESAAACio02/5RoZWFkAAAA9AAAADYAAAA2MCvDvmhoZWEAAAEsAAAAIAAAACQF4gJsaG10eAAAAZwAAAAeAAAALhbAAABsb2NhAAACEAAAABoAAAAaBDkDkW1heHAAAAFMAAAAFwAAACAADwAgbmFtZQAAA0AAAAC3AAABdLxZIB9wb3N0AAAD+AAAAAwAAAAgAAMAAAABAAAAAQAA3MgsYV8PPPUAAwQAAAAAAOdKwAMAAAAA50rAAwAAAAACgALAAAAAAwACAAAAAAAAeJxjYGRgYE74n8DAwHSAgYHBgamBgZEBFXADAFcBA1R4nGNgZGBg4GGQY2BiAAEIiQQABMEAMAB4nGNgZhJgnMDAysDCQBgwInPs7e3tGRgYnBlKmRP+JzAwMCcwLIDJMTEwHWBgYFBgYAAAv60GDnicY2JgYGBqgGDGAwwMTAwIzOgAZUPFGRgATPYC1QAAeJw9zLEJgDAYROGnUUy6FG5k4Qq2gnaCEHCQzCA4hI2jnfBHvObBVxxQAw7ocVTWhgmIRPOBkZmVncQh/bKwFdGjW6cuUFa2jzL/tSPQ4l+FeRP5AAAAAAApAE8AYwCEAJ0AtgDIAOMBAwElAUUAAHicdVG7akMxDD32VjIEU0SH0sGYkrkI7+fT9Gn6sThFurnJDaUYDzY6T6EAQGV1fAE6xxxNp84uKmN2GU2lzzF7G2IkWYx2A1ngJd9O0sjlNFtO4Mn4+T+jyh8+e2Wj7VzFKnACfpqKJnI0ozsrYmo5UHPOK9Agm6rOHke0jTnkonMEP25I2+7O1Fg8KgXD+amkbbS7Gs1Sjyssh+YLQiNl5GybHmPeLBItY+ECeUegOt42xIj56MHJCru6HZKcHrxbCvnWlhlI3uAePriMVvbOoyc5uN8T5Ak7eS1jbEGWxX325zjjY1cN9KO9XGQUtwez1C+4ZoHGg/Mz3o/Ou3QZUu4biOWWQ4JYfvz+AsWkivAAAHichY29CoJQGIYfU4socggcwykIUhS6h6BJGtrPcDDhqHDE8EqauoquMJSDWQ29w8fD+8MHLLlj0cnC62+nCTM8wzZrfMPOqOOyYGd4is8BG8uZY7HhZHjCiqthmy03w86o4+LzMDxlz/OoRdmoqhBBmrdSnWXWKKG/3CCJ4ovUdV6VHQ5pH4ZmwxGNoKRBUVEgCEjJaZEozkiyPhP86wYkRMRckGhqcirKwf3dvpfh558XtVA8IAB4nGNgZsALAAB9AAQ=) format('woff');
+  font-display: swap;
+}
+:root {
   --paper: #fbfafc;
   --ink: #242032;
   --blue: #433274;
   --muted: #5e586e;
   --eosin: #ce587a;
+  --berry: #ae3676;
   --selection: #d3cede;
   --rose-tint: #f4e2e9;
   --line: #dbd8df;
@@ -27,14 +37,47 @@
 body { width: min(88%, 71rem); margin: 0 auto; overflow-wrap: anywhere; }
 h1, h2, h3, p, ol { margin: 0; }
 a { color: inherit; text-underline-offset: .22em; }
-a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+:is(a, summary):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 button, input, select, textarea, pre, code { font-family: inherit; }
 
 /* 站标和阅读入口 */
 .mast, .brand, .read, .back { display: flex; align-items: center; color: var(--blue); }
 .brand, .entry, .back { text-decoration: none; }
 .mast { justify-content: space-between; gap: .75rem; padding-block: clamp(1.25rem, 3vw, 2.75rem); }
-.brand { gap: .8rem; font-size: clamp(1.35rem, 2vw, 1.6rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; white-space: nowrap; }
+.brand { gap: .8rem; font: 2rem/1 'Granuloma Pixel', var(--font); white-space: nowrap; }
+.brand-end { display: inline-block; transform: rotate(-13deg); transform-origin: 50% 60%; }
+.contact { position: relative; flex: none; }
+.contact summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.contact summary::-webkit-details-marker { display: none; }
+.contact summary::after {
+  content: '';
+  width: .75rem;
+  height: .75rem;
+  color: var(--eosin);
+  background: linear-gradient(currentColor 0 0) center / 100% 25% no-repeat,
+              linear-gradient(currentColor 0 0) center / 25% 100% no-repeat;
+}
+.contact[open] summary::after { background-size: 100% 25%, 0 0; }
+.contact summary:hover, .contact[open] summary { color: var(--berry); }
+.contact .email {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .4rem);
+  z-index: 1;
+  width: max-content;
+  max-width: 90vw;
+  padding: 0 0 .5rem .5rem;
+  text-align: right;
+}
 .pixel-mark, .stain { image-rendering: pixelated; }
 .pixel-mark { flex: none; }
 .read, .back { width: fit-content; min-height: 44px; gap: .65rem; white-space: nowrap; font-weight: 600; }
@@ -48,7 +91,7 @@ button, input, select, textarea, pre, code { font-family: inherit; }
     12px 12px, 12px 9px, 0 9px, 0 6px, 12px 6px, 12px 3px, 9px 3px);
 }
 .back .arrow { transform: scaleX(-1); }
-.back:is(:hover, :focus-visible) .arrow, .entry:is(:hover, :focus-visible) .arrow { color: var(--eosin); }
+.back:is(:hover, :focus-visible) .arrow { color: var(--eosin); }
 .highlight { background: linear-gradient(var(--rose-tint), var(--rose-tint)) no-repeat right 90% / min(100%, 3.8em) 24%; }
 
 /* 首页：整行可点击，最新文章旁放切片点阵。 */
@@ -64,7 +107,30 @@ button, input, select, textarea, pre, code { font-family: inherit; }
 .entry h2, .title-block h1 { color: var(--blue); font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
 .entry h2 { font-size: clamp(1.5rem, 2.65vw, 2rem); line-height: 1.35; }
 .entry:not(.lead) .highlight { background-size: 0 24%; }
+.read {
+  position: relative;
+  isolation: isolate;
+  font-size: clamp(1.2rem, 1.65vw, 1.35rem);
+  font-weight: 700;
+}
+.read::after {
+  content: '';
+  position: absolute;
+  inset: 0 -.55em;
+  z-index: -1;
+  background: var(--eosin);
+  opacity: 0;
+}
+.entry:is(:hover, :focus-visible, :active) .read { color: var(--paper); }
+.entry:is(:hover, :focus-visible, :active) .read::after { opacity: 1; }
+.entry:is(:hover, :focus-visible) :is(.details, .stain) { filter: brightness(.88); }
 .entry:not(.lead):is(:hover, :focus-visible) .highlight { background-size: min(100%, 3.8em) 24%; }
+@media (prefers-reduced-motion: no-preference) {
+  .entry :is(.details, .stain) { transition: transform .2s ease-out, filter .2s ease-out; }
+  .entry:hover :is(.details, .read, .stain) { transform: translate(4px, -3px); }
+  .entry .read { transition: transform .2s ease-out, color .16s ease-out; }
+  .read::after { transition: opacity .16s ease-out; }
+}
 .details p { margin-top: .85rem; max-width: 42rem; color: var(--muted); font-size: 1.08rem; line-height: 1.85; }
 .home-quote { padding-inline-start: 1.3em; text-wrap: balance; }
 .home-quote q { quotes: '“' '”'; word-break: keep-all; }
@@ -84,7 +150,7 @@ button, input, select, textarea, pre, code { font-family: inherit; }
 .lead .long { font-size: clamp(1.85rem, 3.35vw, 2.75rem); }
 .lead .details { align-self: end; }
 .lead p { margin-top: 1.45rem; max-width: 33em; font-size: clamp(1.08rem, 1.6vw, 1.22rem); }
-.lead .read { grid-column: 1; grid-row: 2; align-self: start; margin-top: 1.4rem; }
+.lead .read { grid-column: 1; grid-row: 2; align-self: start; margin-top: 1.65rem; margin-left: .35rem; }
 .stain { grid-column: 2; grid-row: 1 / 3; width: 100%; height: auto; }
 .empty { padding-block: 3rem; }
 
@@ -101,12 +167,14 @@ button, input, select, textarea, pre, code { font-family: inherit; }
 .title-block, .prose { grid-column: 2; }
 .title-block { width: fit-content; max-width: 100%; padding-bottom: clamp(1.8rem, 3.1vw, 2.7rem); }
 .title-block h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.32; }
-.dedication {
-  margin-top: .45rem;
-  text-align: center;
+.dedication { margin-top: .45rem; text-align: center; }
+.signoff { grid-column: 2; margin-block: 2.5rem .5rem; text-align: center; }
+.dedication, .email {
   color: #914467;
   font: italic clamp(1.35rem, 2.2vw, 1.8rem)/1.35 'Apple Chancery', 'Monotype Corsiva', Z003, Georgia, serif;
 }
+.email { text-decoration: none; font-size: clamp(1.2rem, 1.9vw, 1.55rem); }
+.email:is(:hover, :focus-visible) { color: var(--berry); text-decoration: underline; }
 .outline {
   grid-column: 1;
   grid-row: 1 / 3;
@@ -145,7 +213,12 @@ button, input, select, textarea, pre, code { font-family: inherit; }
 .chapter > a:focus-visible { outline-offset: -2px; }
 
 /* 正文 */
-.prose { min-width: 0; font-size: clamp(1.05rem, 1.4vw, 1.175rem); line-height: 1.9; }
+.prose {
+  --selection: var(--rose-tint);
+  min-width: 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.175rem);
+  line-height: 1.9;
+}
 .prose, .prose :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: var(--reading-top); }
 .prose :is(h1, h2, h3, h4, h5, h6) { color: var(--blue); font-weight: 600; line-height: 1.4; margin: 1.75em 0 .6em; }
 .prose h2 { font-size: 1.52em; }
@@ -242,8 +315,11 @@ footer { margin-block: 3.5rem 2rem; padding-top: 1.2rem; border-top: 2px dotted 
   .lead { padding-top: 1.15rem; }
   .entry .details { grid-column: 1 / -1; }
   .lead p { margin-top: 1rem; }
-  .lead .read { grid-column: 1; grid-row: 2; align-self: start; margin-top: .9rem; }
-  .brand { gap: .55rem; font-size: 1.22rem; }
+  .lead .read { margin-top: 1rem; margin-left: 0; }
+  .brand { gap: .55rem; font-size: clamp(1.375rem, 6.5vw, 1.75rem); }
+  .contact summary { font-size: 1rem; gap: .35rem; }
+  .contact .email { font-size: 1.15rem; }
+  .mast:has(.contact[open]) { padding-bottom: 2.25rem; }
   .pixel-mark { width: 40px; height: 40px; }
   .stain { grid-column: 2; grid-row: 2; justify-self: end; width: min(39vw, 11.5rem); margin-top: .85rem; }
   .reading { margin-top: .4rem; }
@@ -251,6 +327,7 @@ footer { margin-block: 3.5rem 2rem; padding-top: 1.2rem; border-top: 2px dotted 
   footer { margin-top: 2.5rem; }
 }
 @media (max-width: 26rem) {
+  .mast { gap: .45rem; }
   .mast .back { justify-content: end; min-width: 2.5rem; }
   .mast .back .arrow + span { display: none; }
 }
@@ -259,11 +336,17 @@ footer { margin-block: 3.5rem 2rem; padding-top: 1.2rem; border-top: 2px dotted 
 <body>
   
   
+  
   <header class="mast">
     <h1 class="brand">
       <img class="pixel-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAA10lEQVR42u2ZsRHCMBAEJUpSC27CCV04UgGO6IKEJmhBLUEK5sGH/61hmN3MHlmaC1b/knMSGcp0e3y+tlO23qVghjKdF2scrXGH9CcQBHYiWzJ5xLbma2N9+rZc5hy9eeAIQWBd9s3SWRKr76I7ChwhCKzIrg70SNzGWhfjZs98yE4QCJLdkukLEaUztrqhvKnsL2vgCEFgQxuvVmfPwp4qTmUnCOx4Zu/RsnNBRxD40Ta+x2WcelTAEYJA0AWdp+r2+EePIwSBINnVChstsTofjhAEPnMH1I7UR2pD46MAAAAASUVORK5CYII=" alt="" width="50" height="50">
-      <span class="brand-name">GranulomaCode</span>
+      <span class="brand-name">GranulomaCod<span class="brand-end">e</span></span>
     </h1>
+    
+    <details class="contact">
+      <summary>联系我</summary>
+      <a class="email" href="mailto:granulomacode@126.com">granulomacode@126.com</a>
+    </details>
     
   </header>
   
@@ -278,13 +361,16 @@ footer { margin-block: 3.5rem 2rem; padding-top: 1.2rem; border-top: 2px dotted 
             <p class="home-quote"><q>每次和模型对话，自己从头到尾事先想一遍，这次模型收到的上下文都有哪些。</q></p>
             
           </div>
-          <span class="read">阅读全文 <span class="arrow" aria-hidden="true"></span></span>
-          <img class="stain" src="he-field.png" alt="" width="384" height="320">
+          <span class="read">阅读全文</span>
+          <img class="stain" src="data:image/png;base64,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" alt="" width="384" height="320">
         </a>
       </li>
     
     </ol>
   </main>
+  <script>if (location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+    addEventListener('load', () => navigator.serviceWorker.register('home-cache.js').catch(() => {}));
+  }</script>
   
 </body>
 </html>
