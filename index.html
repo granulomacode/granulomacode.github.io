@@ -7,7 +7,7 @@
   
   
   
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'sha256-OltMdhP6jGu2/fRIC6AzOx5jcNNc/WnNSQ3FLoJ1/Kw='; font-src data:; img-src 'self' file: data:; script-src 'sha256-W/iYjDTWnYnA7bx/FqjKIm3QEgOToz/ttSQxhG31Crs='; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'sha256-OltMdhP6jGu2/fRIC6AzOx5jcNNc/WnNSQ3FLoJ1/Kw='; font-src data:; img-src 'self' file: data:; script-src 'sha256-zMSF81zdDHMDNknm4ATWQHpVokK19exnQ3ejaQyL6z0='; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>GranulomaCode</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAA10lEQVR42u2ZsRHCMBAEJUpSC27CCV04UgGO6IKEJmhBLUEK5sGH/61hmN3MHlmaC1b/knMSGcp0e3y+tlO23qVghjKdF2scrXGH9CcQBHYiWzJ5xLbma2N9+rZc5hy9eeAIQWBd9s3SWRKr76I7ChwhCKzIrg70SNzGWhfjZs98yE4QCJLdkukLEaUztrqhvKnsL2vgCEFgQxuvVmfPwp4qTmUnCOx4Zu/RsnNBRxD40Ta+x2WcelTAEYJA0AWdp+r2+EePIwSBINnVChstsTofjhAEPnMH1I7UR2pD46MAAAAASUVORK5CYII=">
   <style>/* GranulomaCode 专用的本地点阵字形，内嵌以便 file:// 阅读。 */
@@ -383,9 +383,12 @@ footer { margin-block: 3.5rem 2rem; padding-top: 1.2rem; border-top: 2px dotted 
     
     </ol>
   </main>
-  <script>if (location.protocol !== 'file:' && 'serviceWorker' in navigator) {
-    addEventListener('load', () => navigator.serviceWorker.register('home-cache.js').catch(() => {}));
-  }</script>
   
+  <script>if (location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+    const sw = navigator.serviceWorker;
+    sw.register('home-cache.js').then(async () => {
+      if (!sw.controller) (await sw.ready).active?.postMessage('remember-page');
+    }).catch(() => {});
+  }</script>
 </body>
 </html>

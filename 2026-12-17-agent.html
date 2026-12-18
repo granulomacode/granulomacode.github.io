@@ -5,7 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'sha256-OltMdhP6jGu2/fRIC6AzOx5jcNNc/WnNSQ3FLoJ1/Kw='; font-src data:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+  
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'sha256-OltMdhP6jGu2/fRIC6AzOx5jcNNc/WnNSQ3FLoJ1/Kw='; font-src data:; img-src 'self' file: data:; script-src 'sha256-zMSF81zdDHMDNknm4ATWQHpVokK19exnQ3ejaQyL6z0='; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>面向大众的Agent入门手册 · GranulomaCode</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAA10lEQVR42u2ZsRHCMBAEJUpSC27CCV04UgGO6IKEJmhBLUEK5sGH/61hmN3MHlmaC1b/knMSGcp0e3y+tlO23qVghjKdF2scrXGH9CcQBHYiWzJ5xLbma2N9+rZc5hy9eeAIQWBd9s3SWRKr76I7ChwhCKzIrg70SNzGWhfjZs98yE4QCJLdkukLEaUztrqhvKnsL2vgCEFgQxuvVmfPwp4qTmUnCOx4Zu/RsnNBRxD40Ta+x2WcelTAEYJA0AWdp+r2+EePIwSBINnVChstsTofjhAEPnMH1I7UR2pD46MAAAAASUVORK5CYII=">
   <style>/* GranulomaCode 专用的本地点阵字形，内嵌以便 file:// 阅读。 */
@@ -1307,5 +1309,11 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
     <footer><a class="back" href="index.html"><span class="arrow" aria-hidden="true"></span>返回首页</a></footer>
   </main>
   
+  <script>if (location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+    const sw = navigator.serviceWorker;
+    sw.register('home-cache.js').then(async () => {
+      if (!sw.controller) (await sw.ready).active?.postMessage('remember-page');
+    }).catch(() => {});
+  }</script>
 </body>
 </html>
