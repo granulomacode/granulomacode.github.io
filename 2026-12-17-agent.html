@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'sha256-O5mPyJm+YLdXjQQEHS9If3RWr/0LPreB79Z+G0UBo48='; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'sha256-YhDaF2OhXJxbsIKtvwjN5m4t/JGj9gKnQa81qXDdai8='; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
   <title>面向大众的Agent入门手册 · GranulomaCode</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAA10lEQVR42u2ZsRHCMBAEJUpSC27CCV04UgGO6IKEJmhBLUEK5sGH/61hmN3MHlmaC1b/knMSGcp0e3y+tlO23qVghjKdF2scrXGH9CcQBHYiWzJ5xLbma2N9+rZc5hy9eeAIQWBd9s3SWRKr76I7ChwhCKzIrg70SNzGWhfjZs98yE4QCJLdkukLEaUztrqhvKnsL2vgCEFgQxuvVmfPwp4qTmUnCOx4Zu/RsnNBRxD40Ta+x2WcelTAEYJA0AWdp+r2+EePIwSBINnVChstsTofjhAEPnMH1I7UR2pD46MAAAAASUVORK5CYII=">
   <style>:root {
@@ -13,16 +13,17 @@
   --blue: #433274;
   --muted: #5e586e;
   --eosin: #ce587a;
-  --orchid: #ead8f2;
+  --selection: #d3cede;
+  --rose-tint: #f4e2e9;
   --line: #dbd8df;
-  --tint: #f1eef7;
+  --tint: #f0eef4;
   --font: 'PingFang SC', '苹方-简', 'Microsoft YaHei', sans-serif;
   font: 100%/1.7 var(--font);
   color: var(--ink);
   background: var(--paper);
 }
 * { box-sizing: border-box; }
-::selection { color: var(--ink); background: var(--orchid); }
+::selection { color: var(--ink); background: var(--selection); }
 body { width: min(88%, 71rem); margin: 0 auto; overflow-wrap: anywhere; }
 h1, h2, h3, p, ol { margin: 0; }
 a { color: inherit; text-underline-offset: .22em; }
@@ -48,7 +49,7 @@ button, input, select, textarea, pre, code { font-family: inherit; }
 }
 .back .arrow { transform: scaleX(-1); }
 .back:is(:hover, :focus-visible) .arrow, .entry:is(:hover, :focus-visible) .arrow { color: var(--eosin); }
-.highlight { background: linear-gradient(var(--orchid), var(--orchid)) no-repeat right 90% / min(100%, 3.8em) 24%; }
+.highlight { background: linear-gradient(var(--rose-tint), var(--rose-tint)) no-repeat right 90% / min(100%, 3.8em) 24%; }
 
 /* 首页：整行可点击，最新文章旁放切片点阵。 */
 .catalog { list-style: none; padding: 0 0 3rem; }
@@ -65,6 +66,14 @@ button, input, select, textarea, pre, code { font-family: inherit; }
 .entry:not(.lead) .highlight { background-size: 0 24%; }
 .entry:not(.lead):is(:hover, :focus-visible) .highlight { background-size: min(100%, 3.8em) 24%; }
 .details p { margin-top: .85rem; max-width: 42rem; color: var(--muted); font-size: 1.08rem; line-height: 1.85; }
+.home-quote { padding-inline-start: 1.3em; text-wrap: balance; }
+.home-quote q { quotes: '“' '”'; word-break: keep-all; }
+.home-quote q::before, .home-quote q::after {
+  color: var(--eosin);
+  font: bold 1.9em/0 Georgia, 'Times New Roman', serif;
+  vertical-align: -.28em;
+}
+.home-quote q::before { margin-inline: -.68em .1em; }
 .lead {
   grid-template-columns: minmax(0, 1fr) 32%;
   column-gap: 4%;
@@ -90,8 +99,14 @@ button, input, select, textarea, pre, code { font-family: inherit; }
   align-items: start;
 }
 .title-block, .prose { grid-column: 2; }
-.title-block { padding-bottom: clamp(1.8rem, 3.1vw, 2.7rem); }
+.title-block { width: fit-content; max-width: 100%; padding-bottom: clamp(1.8rem, 3.1vw, 2.7rem); }
 .title-block h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.32; }
+.dedication {
+  margin-top: .45rem;
+  text-align: center;
+  color: #914467;
+  font: italic clamp(1.35rem, 2.2vw, 1.8rem)/1.35 'Apple Chancery', 'Monotype Corsiva', Z003, Georgia, serif;
+}
 .outline {
   grid-column: 1;
   grid-row: 1 / 3;
@@ -102,18 +117,23 @@ button, input, select, textarea, pre, code { font-family: inherit; }
   max-height: calc(100dvh - var(--reading-top) - 1.25rem);
   padding-top: .55rem;
 }
-.chapters-head, .chapters-head span { display: flex; align-items: center; gap: .65rem; }
-.chapters-head { justify-content: space-between; padding-bottom: .8rem; border-bottom: 2px dotted var(--line); }
-.chapters-head span { font-weight: 600; font-size: 1.1rem; color: var(--blue); }
-.chapters-head span::before {
+.chapters-head {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding-bottom: .8rem;
+  border-bottom: 2px dotted var(--line);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--blue);
+}
+.chapters-head::before {
   content: '';
   width: 18px;
   height: 15px;
   background: repeating-linear-gradient(currentColor 0 3px, transparent 3px 6px);
   mask: linear-gradient(to right, black 3px, transparent 3px 6px, black 6px);
 }
-.skip-reading { color: var(--muted); text-decoration: none; font-size: .85rem; }
-.skip-reading:hover { text-decoration: underline; }
 .chapters { padding: .6rem .5rem .4rem 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #c6c0d5 transparent; }
 .chapter-list { list-style: none; padding: 0; }
 .chapter > a { display: block; padding: .34rem .45rem; color: var(--muted); font-size: .95rem; line-height: 1.5; text-decoration: none; }
@@ -141,26 +161,75 @@ button, input, select, textarea, pre, code { font-family: inherit; }
 .prose img { display: block; max-width: 100%; height: auto; margin-block: .85em; }
 .prose figure { margin: 1.6em 0; text-align: center; }
 .prose figure img { margin: 0 auto; }
-.prose figcaption { margin-top: .55em; font-size: .88em; line-height: 1.6; }
+.prose figcaption { margin-top: .55em; color: var(--muted); font-size: .88em; line-height: 1.6; }
 .prose figure[data-align="left"] { text-align: left; }
 .prose figure[data-align="right"] { text-align: right; }
 .prose figure[data-align="left"] img { margin-left: 0; }
 .prose figure[data-align="right"] img { margin-right: 0; }
-.prose a { color: var(--blue); text-decoration-color: #9485c0; text-decoration-thickness: .09em; }
-.prose a:hover { background: var(--orchid); }
+.prose a { color: var(--blue); text-decoration-color: var(--blue); text-decoration-thickness: .09em; }
+.prose a:hover { text-decoration-color: var(--eosin); }
 .prose blockquote { margin-inline: 0; padding-left: 1.1em; border-left: 3px solid var(--line); }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose :is(td, th) { border: 1px solid var(--line); padding: .35em .7em; }
 code { padding: .08em .25em; background: var(--tint); font-size: .94em; }
-pre { padding: 1em 1.2em; background: var(--tint); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
-pre code { padding: 0; }
+
+/* 代码块的窗口栏仅作装饰，复制时只会选中代码。 */
+.prose pre {
+  position: relative;
+  margin-block: 1.35em;
+  border-radius: .8rem;
+  background: #211f2e;
+  color: #eae8f4;
+  box-shadow: 0 5px 14px #3023451a;
+  font: clamp(.875rem, 1.2vw, 1rem)/1.7 'SF Mono', 'Cascadia Mono', Consolas, monospace, var(--font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.prose pre::before {
+  content: '';
+  display: block;
+  height: 2.35rem;
+  border-radius: .8rem .8rem 0 0;
+  border-bottom: 1px solid #ffffff0d;
+  background: #302d40;
+}
+.prose pre::after {
+  content: '';
+  position: absolute;
+  top: 1.175rem;
+  left: 1rem;
+  transform: translateY(-50%);
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: #ff605c;
+  box-shadow: 1.15rem 0 #ffbd44, 2.3rem 0 #28c840;
+}
+.prose pre > code {
+  display: block;
+  padding: 1em clamp(.85rem, 2vw, 1.4rem) 1.15em;
+  background: transparent;
+  font-size: inherit;
+}
+.prose pre > code::before {
+  position: absolute;
+  inset: 0 1rem auto auto;
+  font: 500 .75rem/2.35rem 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+  color: #c8c3dc;
+  letter-spacing: .06em;
+  user-select: none;
+}
+.prose pre > .language-json::before { content: 'JSON'; }
+.prose pre > .language-markdown::before { content: 'Markdown'; }
+.prose pre > .language-plain::before { content: 'Text'; }
 footer { margin-block: 3.5rem 2rem; padding-top: 1.2rem; border-top: 2px dotted var(--line); }
 
 @media (max-width: 52rem) {
   body { width: min(90%, 42rem); }
   .with-chapters { display: block; }
   .title-block { padding-bottom: 1.35rem; }
-  .title-block h1 { font-size: clamp(1.75rem, 7.4vw, 2.65rem); }
+  .title-block h1 { font-size: clamp(1.45rem, 7.4vw, 2.65rem); }
   .outline { position: static; max-height: 34svh; margin-bottom: 1.8rem; padding-top: 0; border-bottom: 2px dotted var(--line); }
   .chapters-head { padding-bottom: .55rem; }
   .chapters { padding-top: .4rem; }
@@ -204,13 +273,11 @@ footer { margin-block: 3.5rem 2rem; padding-top: 1.2rem; border-top: 2px dotted 
     <article class="reading with-chapters">
       <header class="title-block">
         <h1><span class="highlight">面向大众的Agent入门手册</span></h1>
+        <p class="dedication">Dedicated to Miss Zhang</p>
       </header>
       
       <div class="outline">
-        <div class="chapters-head">
-          <span>文章目录</span>
-          <a class="skip-reading" href="#article:body">直达正文 ↓</a>
-        </div>
+        <div class="chapters-head">文章目录</div>
         <nav class="chapters" aria-label="文章目录"><ol class="chapter-list">
     
     <li class="chapter chapter--h2">
