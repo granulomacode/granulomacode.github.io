@@ -4,17 +4,195 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'sha256-O5mPyJm+YLdXjQQEHS9If3RWr/0LPreB79Z+G0UBo48='; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
   <title>面向大众的Agent入门手册 · GranulomaCode</title>
-  <link rel="icon" type="image/png" href="he-mark.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAA10lEQVR42u2ZsRHCMBAEJUpSC27CCV04UgGO6IKEJmhBLUEK5sGH/61hmN3MHlmaC1b/knMSGcp0e3y+tlO23qVghjKdF2scrXGH9CcQBHYiWzJ5xLbma2N9+rZc5hy9eeAIQWBd9s3SWRKr76I7ChwhCKzIrg70SNzGWhfjZs98yE4QCJLdkukLEaUztrqhvKnsL2vgCEFgQxuvVmfPwp4qTmUnCOx4Zu/RsnNBRxD40Ta+x2WcelTAEYJA0AWdp+r2+EePIwSBINnVChstsTofjhAEPnMH1I7UR2pD46MAAAAASUVORK5CYII=">
+  <style>:root {
+  --paper: #fbfafc;
+  --ink: #242032;
+  --blue: #433274;
+  --muted: #5e586e;
+  --eosin: #ce587a;
+  --orchid: #ead8f2;
+  --line: #dbd8df;
+  --tint: #f1eef7;
+  --font: 'PingFang SC', '苹方-简', 'Microsoft YaHei', sans-serif;
+  font: 100%/1.7 var(--font);
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+::selection { color: var(--ink); background: var(--orchid); }
+body { width: min(88%, 71rem); margin: 0 auto; overflow-wrap: anywhere; }
+h1, h2, h3, p, ol { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+button, input, select, textarea, pre, code { font-family: inherit; }
+
+/* 站标和阅读入口 */
+.mast, .brand, .read, .back { display: flex; align-items: center; color: var(--blue); }
+.brand, .entry, .back { text-decoration: none; }
+.mast { justify-content: space-between; gap: .75rem; padding-block: clamp(1.25rem, 3vw, 2.75rem); }
+.brand { gap: .8rem; font-size: clamp(1.35rem, 2vw, 1.6rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; white-space: nowrap; }
+.pixel-mark, .stain { image-rendering: pixelated; }
+.pixel-mark { flex: none; }
+.read, .back { width: fit-content; min-height: 44px; gap: .65rem; white-space: nowrap; font-weight: 600; }
+.arrow {
+  flex: none;
+  width: 21px;
+  height: 15px;
+  background: currentColor;
+  clip-path: polygon(9px 0, 15px 0, 15px 3px, 18px 3px, 18px 6px, 21px 6px,
+    21px 9px, 18px 9px, 18px 12px, 15px 12px, 15px 15px, 9px 15px, 9px 12px,
+    12px 12px, 12px 9px, 0 9px, 0 6px, 12px 6px, 12px 3px, 9px 3px);
+}
+.back .arrow { transform: scaleX(-1); }
+.back:is(:hover, :focus-visible) .arrow, .entry:is(:hover, :focus-visible) .arrow { color: var(--eosin); }
+.highlight { background: linear-gradient(var(--orchid), var(--orchid)) no-repeat right 90% / min(100%, 3.8em) 24%; }
+
+/* 首页：整行可点击，最新文章旁放切片点阵。 */
+.catalog { list-style: none; padding: 0 0 3rem; }
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 3rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  border-bottom: 2px dotted var(--line);
+}
+.entry h2, .title-block h1 { color: var(--blue); font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.entry h2 { font-size: clamp(1.5rem, 2.65vw, 2rem); line-height: 1.35; }
+.entry:not(.lead) .highlight { background-size: 0 24%; }
+.entry:not(.lead):is(:hover, :focus-visible) .highlight { background-size: min(100%, 3.8em) 24%; }
+.details p { margin-top: .85rem; max-width: 42rem; color: var(--muted); font-size: 1.08rem; line-height: 1.85; }
+.lead {
+  grid-template-columns: minmax(0, 1fr) 32%;
+  column-gap: 4%;
+  padding-block: clamp(2rem, 5.5vw, 5rem) clamp(3rem, 7vw, 6rem);
+}
+.lead h2 { font-size: clamp(2.6rem, 5.5vw, 4.8rem); line-height: 1.22; }
+.lead .medium { font-size: clamp(2.2rem, 4.35vw, 3.5rem); }
+.lead .long { font-size: clamp(1.85rem, 3.35vw, 2.75rem); }
+.lead .details { align-self: end; }
+.lead p { margin-top: 1.45rem; max-width: 33em; font-size: clamp(1.08rem, 1.6vw, 1.22rem); }
+.lead .read { grid-column: 1; grid-row: 2; align-self: start; margin-top: 1.4rem; }
+.stain { grid-column: 2; grid-row: 1 / 3; width: 100%; height: auto; }
+.empty { padding-block: 3rem; }
+
+/* 文章标题和正文共用右栏；短文没有小标题时居中阅读。 */
+.reading { --reading-top: calc(var(--toolbar-height, 0px) + 1.25rem); margin: 1rem auto 0; }
+.reading:not(.with-chapters) { max-width: 49rem; }
+.with-chapters {
+  display: grid;
+  grid-template-columns: minmax(14rem, 25%) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(2rem, 5.2vw, 4.75rem);
+  align-items: start;
+}
+.title-block, .prose { grid-column: 2; }
+.title-block { padding-bottom: clamp(1.8rem, 3.1vw, 2.7rem); }
+.title-block h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.32; }
+.outline {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  position: sticky;
+  top: var(--reading-top);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--reading-top) - 1.25rem);
+  padding-top: .55rem;
+}
+.chapters-head, .chapters-head span { display: flex; align-items: center; gap: .65rem; }
+.chapters-head { justify-content: space-between; padding-bottom: .8rem; border-bottom: 2px dotted var(--line); }
+.chapters-head span { font-weight: 600; font-size: 1.1rem; color: var(--blue); }
+.chapters-head span::before {
+  content: '';
+  width: 18px;
+  height: 15px;
+  background: repeating-linear-gradient(currentColor 0 3px, transparent 3px 6px);
+  mask: linear-gradient(to right, black 3px, transparent 3px 6px, black 6px);
+}
+.skip-reading { color: var(--muted); text-decoration: none; font-size: .85rem; }
+.skip-reading:hover { text-decoration: underline; }
+.chapters { padding: .6rem .5rem .4rem 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #c6c0d5 transparent; }
+.chapter-list { list-style: none; padding: 0; }
+.chapter > a { display: block; padding: .34rem .45rem; color: var(--muted); font-size: .95rem; line-height: 1.5; text-decoration: none; }
+.chapters > ol > li + li { margin-top: .55rem; }
+.chapters > ol > li > a { display: flex; gap: .65rem; align-items: baseline; font-weight: 600; color: var(--blue); font-size: 1.05rem; }
+.chapters > ol > li > a::before { content: ''; width: .5rem; height: .5rem; flex: none; background: var(--eosin); transform: translateY(-.08em); }
+.chapter .chapter-list { margin-left: .65rem; padding-left: .55rem; border-left: 1px solid var(--line); }
+.chapter > a:is(:hover, :focus-visible) { background: var(--tint); color: var(--blue); }
+.chapter > a:focus-visible { outline-offset: -2px; }
+
+/* 正文 */
+.prose { min-width: 0; font-size: clamp(1.05rem, 1.4vw, 1.175rem); line-height: 1.9; }
+.prose, .prose :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: var(--reading-top); }
+.prose :is(h1, h2, h3, h4, h5, h6) { color: var(--blue); font-weight: 600; line-height: 1.4; margin: 1.75em 0 .6em; }
+.prose h2 { font-size: 1.52em; }
+.prose h2::before { content: ''; display: inline-block; width: .38em; height: .38em; margin: 0 .45em .12em 0; background: var(--eosin); }
+.prose h3 { font-size: 1.23em; }
+.prose h2 + h3 { margin-top: 1.15em; }
+.prose :is(h4, h5, h6) { font-size: 1.08em; }
+.prose p { margin-block: 1em; }
+.prose > :first-child { margin-top: 0; }
+.prose :is(ol, ul) { padding-left: 1.45em; }
+.prose li + li { margin-top: .4em; }
+.prose li::marker { color: var(--muted); }
+.prose img { display: block; max-width: 100%; height: auto; margin-block: .85em; }
+.prose figure { margin: 1.6em 0; text-align: center; }
+.prose figure img { margin: 0 auto; }
+.prose figcaption { margin-top: .55em; font-size: .88em; line-height: 1.6; }
+.prose figure[data-align="left"] { text-align: left; }
+.prose figure[data-align="right"] { text-align: right; }
+.prose figure[data-align="left"] img { margin-left: 0; }
+.prose figure[data-align="right"] img { margin-right: 0; }
+.prose a { color: var(--blue); text-decoration-color: #9485c0; text-decoration-thickness: .09em; }
+.prose a:hover { background: var(--orchid); }
+.prose blockquote { margin-inline: 0; padding-left: 1.1em; border-left: 3px solid var(--line); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose :is(td, th) { border: 1px solid var(--line); padding: .35em .7em; }
+code { padding: .08em .25em; background: var(--tint); font-size: .94em; }
+pre { padding: 1em 1.2em; background: var(--tint); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { padding: 0; }
+footer { margin-block: 3.5rem 2rem; padding-top: 1.2rem; border-top: 2px dotted var(--line); }
+
+@media (max-width: 52rem) {
+  body { width: min(90%, 42rem); }
+  .with-chapters { display: block; }
+  .title-block { padding-bottom: 1.35rem; }
+  .title-block h1 { font-size: clamp(1.75rem, 7.4vw, 2.65rem); }
+  .outline { position: static; max-height: 34svh; margin-bottom: 1.8rem; padding-top: 0; border-bottom: 2px dotted var(--line); }
+  .chapters-head { padding-bottom: .55rem; }
+  .chapters { padding-top: .4rem; }
+  .entry { column-gap: 1.25rem; }
+  .details p, .lead p { font-size: 1rem; }
+  .lead { grid-template-columns: minmax(0, 1fr) 32%; }
+}
+@media (max-width: 38rem) {
+  .entry { grid-template-columns: 1fr auto; padding-block: 1.9rem; }
+  .lead { padding-top: 1.15rem; }
+  .entry .details { grid-column: 1 / -1; }
+  .lead p { margin-top: 1rem; }
+  .lead .read { grid-column: 1; grid-row: 2; align-self: start; margin-top: .9rem; }
+  .brand { gap: .55rem; font-size: 1.22rem; }
+  .pixel-mark { width: 40px; height: 40px; }
+  .stain { grid-column: 2; grid-row: 2; justify-self: end; width: min(39vw, 11.5rem); margin-top: .85rem; }
+  .reading { margin-top: .4rem; }
+  .chapter .chapter-list { margin-left: .65rem; padding-left: .4rem; }
+  footer { margin-top: 2.5rem; }
+}
+@media (max-width: 26rem) {
+  .mast .back { justify-content: end; min-width: 2.5rem; }
+  .mast .back .arrow + span { display: none; }
+}
+</style>
 </head>
 <body>
   
   
   <header class="mast">
     <a class="brand" href="index.html">
-      <img class="pixel-mark" src="he-mark.png" alt="" width="50" height="50">
+      <img class="pixel-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAA10lEQVR42u2ZsRHCMBAEJUpSC27CCV04UgGO6IKEJmhBLUEK5sGH/61hmN3MHlmaC1b/knMSGcp0e3y+tlO23qVghjKdF2scrXGH9CcQBHYiWzJ5xLbma2N9+rZc5hy9eeAIQWBd9s3SWRKr76I7ChwhCKzIrg70SNzGWhfjZs98yE4QCJLdkukLEaUztrqhvKnsL2vgCEFgQxuvVmfPwp4qTmUnCOx4Zu/RsnNBRxD40Ta+x2WcelTAEYJA0AWdp+r2+EePIwSBINnVChstsTofjhAEPnMH1I7UR2pD46MAAAAASUVORK5CYII=" alt="" width="50" height="50">
       <span class="brand-name">GranulomaCode</span>
     </a>
     
@@ -272,15 +450,15 @@
 <blockquote>
 <p>网页版、API、订阅的区别：以DeepSeek为例，网页版是 <a href="https://chat.deepseek.com">https://chat.deepseek.com</a> 免费对话，API (Application Programming Interface)是服务外接的接口，在 <a href="https://platform.deepseek.com">https://platform.deepseek.com</a> 申请并充值后可外接使用（如接进agent），订阅是“套餐”，量大便宜，如<a href="https://opencode.ai/console/go">OpenCode Go</a> 这个套餐10美元能得100美元的API等值用量</p>
 </blockquote>
-<figure><img src="blog-images/a0a30010a1820e4b0f3086ef21b9098a9beec18d82ead1d9012e583f01954f4d.png" alt="DeepSeek Harness官网" /><figcaption>DeepSeek Harness官网</figcaption></figure>
-<figure><img src="blog-images/6476266155b9807691c07a0292395400c498ee9216505cfc4a6f1b5466f3e528.png" alt="选“添加API Key”" /><figcaption>选“添加API Key”</figcaption></figure>
-<figure><img src="blog-images/da9ce272e727fa178a8d5ecb966ad570c39b507c1ec464bd72098758050e753f.png" alt="进DeepSeek开放平台，左边API Keys，然后右上角创建，名称随意。记得充点钱，几块钱先试试" /><figcaption>进DeepSeek开放平台，左边API Keys，然后右上角创建，名称随意。记得充点钱，几块钱先试试</figcaption></figure>
-<figure><img src="blog-images/5a48de715820c302542e0f406e510a3e5d4d09edbdef6bf02574c277baf761a1.png" alt="然后创建的API Key复制，粘贴到dsh中，进去就行" /><figcaption>然后创建的API Key复制，粘贴到dsh中，进去就行</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/3668c26824f50bee067eda6175fe1cc3ca751636ca06a148092bdc6230eccd7f.webp 960w, blog-images/2f1b27c568d97c80c9fdcfcee98fe5c818452dbb552b11cad8c70503e8298415.webp 2486w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/a0a30010a1820e4b0f3086ef21b9098a9beec18d82ead1d9012e583f01954f4d.png" alt="DeepSeek Harness官网" loading="lazy" decoding="async" width="2486" height="1356" /></picture><figcaption>DeepSeek Harness官网</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/871652e1e614828f1c85fdb127cfd544711f22e8cd901eeb264dc657539e5979.webp 960w, blog-images/adcbcb0f9a4373b002c3c340cab40432bf1e23508fb77cf75538d4388db5171d.webp 2557w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/6476266155b9807691c07a0292395400c498ee9216505cfc4a6f1b5466f3e528.png" alt="选“添加API Key”" loading="lazy" decoding="async" width="2557" height="1347" /></picture><figcaption>选“添加API Key”</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/5d54ea4e450dcc84b3d8b260768186d3a30a0da45f7da73f77dc39a112e84e71.webp 960w, blog-images/a2c7acd43d23f99c864395a7bf2eb89988bd3cf67257822d17510fc0e3cb7f55.webp 2473w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/da9ce272e727fa178a8d5ecb966ad570c39b507c1ec464bd72098758050e753f.png" alt="进DeepSeek开放平台，左边API Keys，然后右上角创建，名称随意。记得充点钱，几块钱先试试" loading="lazy" decoding="async" width="2473" height="1225" /></picture><figcaption>进DeepSeek开放平台，左边API Keys，然后右上角创建，名称随意。记得充点钱，几块钱先试试</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/49cd5df61aee554cdf7161cff1246055d32a9dfb923238404e52ee4cca823991.webp 960w, blog-images/a44d10e23a1ff442836ed9597b8576a006c7fd4938cff22dd547c3d4c7a599db.webp 2560w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/5a48de715820c302542e0f406e510a3e5d4d09edbdef6bf02574c277baf761a1.png" alt="然后创建的API Key复制，粘贴到dsh中，进去就行" loading="lazy" decoding="async" width="2560" height="1348" /></picture><figcaption>然后创建的API Key复制，粘贴到dsh中，进去就行</figcaption></figure>
 <h3 id="界面介绍">界面介绍</h3>
 <ul>
 <li>
 <p>主要分为四个区域：消息区、输入区、左侧栏、右侧栏。不同harness的界面大同小异。
-<img src="blog-images/cd12c83bd5a5f64883d5c2c018fe01907a70d95dcf6edd881220f693ce0651ff.png" alt="" /></p>
+<picture><source type="image/webp" srcset="blog-images/d7b111db435217ab02746ac9ea307015aea5ace3aa2724158b2eeb96d44f17a2.webp 960w, blog-images/a65bda71c4ebdcd87177c9d9a61e09551b5e9e070b7244b3d6a03673e9d81c2b.webp 2558w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/cd12c83bd5a5f64883d5c2c018fe01907a70d95dcf6edd881220f693ce0651ff.png" alt="" loading="lazy" decoding="async" width="2558" height="1348" /></picture></p>
 </li>
 <li>
 <p>消息区：会话的主要面板，能看到用户和ai的消息，包括思考、工具调用、产物、资源等</p>
@@ -328,7 +506,7 @@
 </li>
 <li>
 <p>我们使用模型时不会改模型本身，故而没有记忆形成。现在说的记忆，是用检索等方法注入提示词实现的。</p>
-<figure><img src="blog-images/954518162e040725654eb16128e35e6e8f0a57d6db5e59e5758d9fbbb577d6d3.png" alt="DeepSeek-V4.1-Flash-1214" /><figcaption>DeepSeek-V4.1-Flash-1214</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/4f1162e8a5196ff71ecb4391bc2daf8c7a16b568d8aa449b055d17618d440c10.webp 960w, blog-images/457eb8b26eb3086d2cce468176422e0250523103193cee2048541843600311ac.webp 1289w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/954518162e040725654eb16128e35e6e8f0a57d6db5e59e5758d9fbbb577d6d3.png" alt="DeepSeek-V4.1-Flash-1214" loading="lazy" decoding="async" width="1289" height="1115" /></picture><figcaption>DeepSeek-V4.1-Flash-1214</figcaption></figure>
 </li>
 </ul>
 </li>
@@ -353,7 +531,7 @@
 </li>
 <li>
 <p>系统提示词是harness在会话开始时自动注入的，一般是助手风格、规则、工具之类的。以dsh为例，它的系统提示词是“You are an AI agent powered by DeepSeek Harness. You are a coding agent powered by the deepseek-flash model. Tokens prefixed with @ ...quotes a path containing spaces.”和<code>工具定义</code>拼接而成。</p>
-<figure><img src="blog-images/b32af1969092cc2c4d7f0e9a07ff577d902eac349ec216145d13d35930dc3c8a.png" alt="轨迹&gt;系统提示词（灰色）可查看" /><figcaption>轨迹&gt;系统提示词（灰色）可查看</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/cf0856361c3394fa27d5442ef4efd63f748695593e3b616b7f164515d4f58ba8.webp 644w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/b32af1969092cc2c4d7f0e9a07ff577d902eac349ec216145d13d35930dc3c8a.png" alt="轨迹&gt;系统提示词（灰色）可查看" loading="lazy" decoding="async" width="644" height="647" /></picture><figcaption>轨迹&gt;系统提示词（灰色）可查看</figcaption></figure>
 </li>
 </ul>
 </li>
@@ -371,11 +549,11 @@
 <ul>
 <li>上下文大致可分为三种角色（role），系统<code>system</code>（系统提示词）、用户<code>user</code>（用户输入提示词、工具调用结果、上下文注入）和历史模型消息<code>assistant</code>（自然语言文本和工具调用请求）。输入方为<code>system</code>和<code>user</code>，输出方为<code>assistant</code>。</li>
 </ul>
-<figure><img src="blog-images/6bb35b6a2dae1c0336c223e60bb6d262190dc1a2c797917c5c988f507dbeea31.png" alt="你只发送了一句话，但模型收到了这些上下文（红框）。图中绿色的“上下文”特指“上下文注入" /><figcaption>你只发送了一句话，但模型收到了这些上下文（红框）。图中绿色的“上下文”特指“上下文注入</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/9a55b44aac380b6404a8b10cfdc953a376628081e20b2111533b585f6ebd3262.webp 1089w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/6bb35b6a2dae1c0336c223e60bb6d262190dc1a2c797917c5c988f507dbeea31.png" alt="你只发送了一句话，但模型收到了这些上下文（红框）。图中绿色的“上下文”特指“上下文注入" loading="lazy" decoding="async" width="1089" height="367" /></picture><figcaption>你只发送了一句话，但模型收到了这些上下文（红框）。图中绿色的“上下文”特指“上下文注入</figcaption></figure>
 </li>
 <li>
 <p>上下文窗口（Context Windows）是模型输入和输出的最大token数量。大小与模型有关，目前大部分主流模型均在1M token。
-<img src="blog-images/882b7666102042cbacb47adb59c923624b41473e1b21eaf7e51cdf84693f95f6.png" alt="图片" /></p>
+<picture><source type="image/webp" srcset="blog-images/776268aea1851bf4bcd112a62408a64832725711247cc423a9329aeaf456d379.webp 556w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/882b7666102042cbacb47adb59c923624b41473e1b21eaf7e51cdf84693f95f6.png" alt="图片" loading="lazy" decoding="async" width="556" height="302" /></picture></p>
 </li>
 <li>
 <p>上下文工程：通过优化上下文提高模型表现的方法学。如会话到上下文太长的时候压缩（Compact）可以把会话内容浓缩精华，减少上下文压力；子智能体（Subagent）可以替主智能体分担任务，减少主进程上下文污染。渐进式披露可以按需加载信息、减少上下文占用。</p>
@@ -399,12 +577,12 @@
 <blockquote>
 <p>DeepSeek-R1的<code>R</code>即是Reasoning<code>推理</code>，说的就是思维链。后来基本都有思维链了。</p>
 </blockquote>
-<figure><img src="blog-images/4d350280d989682ef1b8b86d55ee97bf181022b892e3f584c09818a5250b5ff2.png" alt="Kiro中Claude Opus 5.5的雷霆大思考" /><figcaption>Kiro中Claude Opus 5.5的雷霆大思考</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/9c80dcc4e5886ea25a95fa7b422107cc24543537c6b9494c73bd134bb68f3df5.webp 960w, blog-images/6eb95cb71601fe72633b813533393eecb1b213bb5ed0879a69cdb74843cddea1.webp 1485w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/4d350280d989682ef1b8b86d55ee97bf181022b892e3f584c09818a5250b5ff2.png" alt="Kiro中Claude Opus 5.5的雷霆大思考" loading="lazy" decoding="async" width="1485" height="1316" /></picture><figcaption>Kiro中Claude Opus 5.5的雷霆大思考</figcaption></figure>
 <h3 id="工具">工具</h3>
 <ul>
 <li>
 <p>工具（Tool）是可供模型主动调用的、按标准接口封装的外部能力单元。可以简单分为工具定义（展示给模型的部分）、功能模块（模型不看的部分，如代码实现等）和工具调用结果（ToolResult）。工具多样化使得ai从聊天机器人向可工作模式迈进；反之，没有任何工具的模型，就成了聊天机器人。不同harness的工具格式不同，因此诞生了统一接口的MCP（Model Context Protocol, 模型上下文协议），方便工具接入不同的harness</p>
-<figure><img src="blog-images/306f66783ae405155812bbdacb103daf1f16ea747c10f838f2b68f89b9cea601.png" alt="dsh的工具（部分）" /><figcaption>dsh的工具（部分）</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/ed5c2186dce7a7bf6e91086ca6a3b9e341e5c28631b35c214e3702f386016ad6.webp 1075w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/306f66783ae405155812bbdacb103daf1f16ea747c10f838f2b68f89b9cea601.png" alt="dsh的工具（部分）" loading="lazy" decoding="async" width="1075" height="718" /></picture><figcaption>dsh的工具（部分）</figcaption></figure>
 </li>
 <li>
 <p>工具调用（function calling, tool calling, tool use）：读取<code>工具定义</code>的模型输出<code>工具调用请求</code>，借助<code>外部模块</code>执行并返回<code>工具调用结果</code>。工具调用可以抽象为<code>y=F(x)</code>函数，x是模型的工具调用请求，F是外部模块那一堆东西，y是工具调用结果。后续的CLI（Command Line Interface，命令行接口）本质上都是工具调用去实现的。</p>
@@ -495,7 +673,7 @@
 第二次请求：A + B + C + D   → 可能复用前缀缓存
 第三次请求：D + A + B + C   → 不能直接复用原来的 ABC 前缀
 </code></pre>
-<figure><img src="blog-images/2469a875c0dab58ba073e0c0fe76bf5a070fecd93e0749ce94e1a656aa127822.png" alt="缓存命中率" /><figcaption>缓存命中率</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/bea53c9e67e86cecde0a2d142fde09605bcfd37c5193807d62950e63f5013fc8.webp 552w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/2469a875c0dab58ba073e0c0fe76bf5a070fecd93e0749ce94e1a656aa127822.png" alt="缓存命中率" loading="lazy" decoding="async" width="552" height="472" /></picture><figcaption>缓存命中率</figcaption></figure>
 <h2 id="配置篇">配置篇</h2>
 <h3 id="agentsmd">AGENTS.md</h3>
 <ul>
@@ -506,7 +684,7 @@
 <p>位置：分为全局级和项目级等，前者放harness的文件夹下方（图），后者放工作区文件夹的下方（图）。</p>
 </li>
 </ul>
-<figure><img src="blog-images/b60249630095fd12ac8ad3f2cc6a4d621a20f8eccd3d16c0466c7621fb225689.png" alt="放在项目根目录即可" /><figcaption>放在项目根目录即可</figcaption></figure>
+<figure><img src="blog-images/b60249630095fd12ac8ad3f2cc6a4d621a20f8eccd3d16c0466c7621fb225689.png" alt="放在项目根目录即可" loading="lazy" decoding="async" width="334" height="224" /><figcaption>放在项目根目录即可</figcaption></figure>
 <ul>
 <li>
 <p>结构：Markdown格式文本文件，如：# 一级标题，## 二级标题，### 三级标题。Markdown方便ai读取使用。相比之下，.docx其实不是文本文件，而是一个压缩包，ai用起来还得倒几手。<a href="https://www.cnblogs.com/chengfushi/p/18470758">手把手教会你使用Markdown</a></p>
@@ -518,7 +696,7 @@
 <p>推荐：搭配自己的工作流，所以自己写，前期可以把模型犯过的错一行行写进去，熟练之后可以结构化。尽量在100行以下，网上有许多AGENTS.md最佳实践。如<a href="https://github.com/multica-ai/andrej-karpathy-skills/blob/main/CLAUDE.md">Andrej Karpathy</a></p>
 </li>
 </ul>
-<figure><img src="blog-images/5ecba9dda8c59a331337165b247706b137c65a198ecff59c2e4c3ebd2a298fce.png" alt="AGETNS.md会自动加载" /><figcaption>AGETNS.md会自动加载</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/75a62d42323d5eb08c0d3efaa86a5cd70e27f3bfd5fe9fbf4e6d607a67909413.webp 478w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/5ecba9dda8c59a331337165b247706b137c65a198ecff59c2e4c3ebd2a298fce.png" alt="AGETNS.md会自动加载" loading="lazy" decoding="async" width="478" height="379" /></picture><figcaption>AGETNS.md会自动加载</figcaption></figure>
 <h3 id="技能skill">技能（SKILL）</h3>
 <ul>
 <li>
@@ -557,13 +735,13 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 <ul>
 <li>安装：SKILL文件夹拖到对应位置即可，harness会自动把name和description注入系统提示词。以mattpocock的<a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md">grilling</a>为例</li>
 </ul>
-<figure><img src="blog-images/92ba4bb608ceae58d98871f0824b3a7dc7795fab9b3da69fd2a17cc4a44819e0.png" alt="点击后会下载为 SKILL.md" /><figcaption>点击后会下载为 SKILL.md</figcaption></figure>
-<figure><img src="blog-images/e95cd73c4d1455514909379297a5f568f04a477dfcab6c9a4e0fbf8639a617cd.png" alt="然后建个文件夹，丢到对应位置即可，这个位置是全局的" /><figcaption>然后建个文件夹，丢到对应位置即可，这个位置是全局的</figcaption></figure>
-<figure><img src="blog-images/b0e23f804ce165b3bdcaa951c90c2de6afad82ad870dd4a81b3d4ae34e7de0a0.png" alt="harness会自动给模型读取" /><figcaption>harness会自动给模型读取</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/52e98de2ad10aa834890151ca2661f3bdd00d73a58a8ef8d0ee89199a6b546f8.webp 1045w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/92ba4bb608ceae58d98871f0824b3a7dc7795fab9b3da69fd2a17cc4a44819e0.png" alt="点击后会下载为 SKILL.md" loading="lazy" decoding="async" width="1045" height="546" /></picture><figcaption>点击后会下载为 SKILL.md</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/1db1acd9a5241ee17e66ae50d8b109cf7f0adbba589938f007dd9527f82f3c35.webp 689w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/e95cd73c4d1455514909379297a5f568f04a477dfcab6c9a4e0fbf8639a617cd.png" alt="然后建个文件夹，丢到对应位置即可，这个位置是全局的" loading="lazy" decoding="async" width="689" height="351" /></picture><figcaption>然后建个文件夹，丢到对应位置即可，这个位置是全局的</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/f40571a0c805eb61136069234a97f44f4e2c3534445b2016a01ff15c8195d756.webp 520w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/b0e23f804ce165b3bdcaa951c90c2de6afad82ad870dd4a81b3d4ae34e7de0a0.png" alt="harness会自动给模型读取" loading="lazy" decoding="async" width="520" height="234" /></picture><figcaption>harness会自动给模型读取</figcaption></figure>
 <ul>
 <li>使用：description会教模型怎么用，所以模型可自动使用SKILL，读取SKILL全文。也可以显式触发。比如安装上面的 <code>grilling</code> 后，在 dsh 中输入 <code>/grilling</code>，在 Codex 中输入 <code>$grilling</code>。显式触发的本质是把SKILL全文（而不只是description）直接塞给模型。</li>
 </ul>
-<figure><img src="blog-images/d7c288cb13997e0236ec9084ec9d23951c14891c87831bdcffc285025b91d31e.png" alt="显示调用成功" /><figcaption>显示调用成功</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/672d4ad5c1da7c58e7aab83864add16da4ef045a3f6798a478382542feb2dcba.webp 1070w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/d7c288cb13997e0236ec9084ec9d23951c14891c87831bdcffc285025b91d31e.png" alt="显示调用成功" loading="lazy" decoding="async" width="1070" height="1080" /></picture><figcaption>显示调用成功</figcaption></figure>
 <ul>
 <li>推荐：前期用开源的，熟练后自己写。有论文分析，完全由ai写的SKILL基本对模型表现提升不大，重要的是自己不断优化并适配自己的工作流。比较好用的开源SKILL是grilling，让模型向你提问以对齐需求，本质是做需求分析。其他开源SKILL都不建议直接拿来使用。<a href="http://skills.sh">找SKILL</a></li>
 </ul>
@@ -582,9 +760,9 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 </ul>
 </li>
 </ul>
-<figure><img src="blog-images/bbef44bfd248979c8969a497476be67f5bc6f9039adb4ca78b4ef38547f4c617.png" alt="URL为 https://mcp.exa.ai/mcp" /><figcaption>URL为 https://mcp.exa.ai/mcp</figcaption></figure>
-<figure><img src="blog-images/24cf1f1178c9605208ce15ba79cc664f6e1ba9ebc1d1ab500b6d9765974c9a1d.png" alt="MCP工具已成功调用" /><figcaption>MCP工具已成功调用</figcaption></figure>
-<figure><img src="blog-images/f8e51a61f61222c60dd9cb82cd217bbe87aee511a671d2f538f2ff80701329f6.png" alt="远程托管的MCP（填别人URL的）一般都不是纯免费的" /><figcaption>远程托管的MCP（填别人URL的）一般都不是纯免费的</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/274c1b2b035c7d80bfd9fd60dafa9710410da070b6f1823f05d144ae6a22209f.webp 1004w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/bbef44bfd248979c8969a497476be67f5bc6f9039adb4ca78b4ef38547f4c617.png" alt="URL为 https://mcp.exa.ai/mcp" loading="lazy" decoding="async" width="1004" height="695" /></picture><figcaption>URL为 https://mcp.exa.ai/mcp</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/d8c59ec0f812723b67bd9bf982ff48c3d50158d784850bbc80484a18e070b84b.webp 960w, blog-images/ac4985c7b16fa847c45a6a46121daa5d97aaaff4a9aa30a545c96829d52b0198.webp 1342w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/24cf1f1178c9605208ce15ba79cc664f6e1ba9ebc1d1ab500b6d9765974c9a1d.png" alt="MCP工具已成功调用" loading="lazy" decoding="async" width="1342" height="468" /></picture><figcaption>MCP工具已成功调用</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/ded95aa848684b6c2cc62a21406612ff885a4ea5d34c44d6017bd2ed0bc78881.webp 1000w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/f8e51a61f61222c60dd9cb82cd217bbe87aee511a671d2f538f2ff80701329f6.png" alt="远程托管的MCP（填别人URL的）一般都不是纯免费的" loading="lazy" decoding="async" width="1000" height="760" /></picture><figcaption>远程托管的MCP（填别人URL的）一般都不是纯免费的</figcaption></figure>
 <ul>
 <li>
 <p>位置：每个harness的MCP文件位置不同，一般读取mcp.json，如Claude Code是<code>.claude/mcp.json</code>和<code>&lt;project&gt;/.mcp.json</code>等，Codex则是<code>.codex/config.toml</code>。</p>
@@ -596,7 +774,7 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 <p>使用：harness会把MCP工具也塞进工具定义，所以模型可以自动使用。面板<code>轨迹&gt;系统提示词&gt;工具</code>可以看到这些工具的描述已经注入，模型可以自行使用。</p>
 </li>
 </ul>
-<figure><img src="blog-images/cd66300a45ae72530ca677f3a66b1423538674bce4b4df45d6d8ef735027a11f.png" alt="harness已经把工具描述注入" /><figcaption>harness已经把工具描述注入</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/6b2001dcc26ff2ef94814ccac9f2c460d1517253eb48301f4348916a0edc195b.webp 744w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/cd66300a45ae72530ca677f3a66b1423538674bce4b4df45d6d8ef735027a11f.png" alt="harness已经把工具描述注入" loading="lazy" decoding="async" width="744" height="333" /></picture><figcaption>harness已经把工具描述注入</figcaption></figure>
 <ul>
 <li>推荐：建议下载别人做好的，好用的不多。推荐MCP就是推荐工具，tavily、exa、firecrawl都是不错的选择</li>
 </ul>
@@ -618,7 +796,7 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 <p>使用：<code>SKILL+CLI</code>或者直接说CLI名字。因为CLI在系统层面，harness自己也不知道有这些工具，不说，模型就不会用。所以需要提示词启动，至少要告诉模型CLI的名字，比如<code>用inkscape cli画一个巨噬细胞</code>。所以一般会做成SKILL，把一些用法细节都告诉模型。但就算你没告诉模型有什么工具，他也会自己去查</p>
 </li>
 </ul>
-<figure><img src="blog-images/660a995e70e2d1900c4da303f5747aef60dbddbf3774007570fb64989d2a25e0.png" alt="ai会自己探索CLI的用法" /><figcaption>ai会自己探索CLI的用法</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/2841a0b66076ec4659f94783ee7089245cd1da44cf83df56eb844570d51be1bb.webp 960w, blog-images/b11b27a7703eefba649a0b02bb9daa1bf207dab32b9a58c5fc1873b213c6c0cd.webp 1207w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/660a995e70e2d1900c4da303f5747aef60dbddbf3774007570fb64989d2a25e0.png" alt="ai会自己探索CLI的用法" loading="lazy" decoding="async" width="1207" height="1074" /></picture><figcaption>ai会自己探索CLI的用法</figcaption></figure>
 <ul>
 <li>推荐：根据自己工作流做定制。你会发现开源的东西直接拿来用都不好使，把自己想实现的功能变成CLI，然后给模型去调用，这样自己的工作流就接到了agent里。这应该也是以后的趋势。</li>
 </ul>
@@ -637,8 +815,8 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 <p>安装：<code>插件&gt;发现</code>进市场直接就行，或者去github上找想要的，一般都带教程</p>
 </li>
 </ul>
-<figure><img src="blog-images/9ec0914fdb8ab9dac7916e8710bf5e31ab2caa7a125f7a260237099d3983c40e.png" alt="安装一下" /><figcaption>安装一下</figcaption></figure>
-<figure><img src="blog-images/000a6db563d448f76c5bba7dbfa410841faadf5f7c1e1bbfca5280eb03fbad36.png" alt="启用就行" /><figcaption>启用就行</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/f86384d9a17aa88052b818605d1852070c65169c67e5839bfa0ddf9c4b3e9c9a.webp 844w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/9ec0914fdb8ab9dac7916e8710bf5e31ab2caa7a125f7a260237099d3983c40e.png" alt="安装一下" loading="lazy" decoding="async" width="844" height="160" /></picture><figcaption>安装一下</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/d36ca71989db4d89dfdadf2572a0cc256edb21c4f572a8b7325247c6b4d9625a.webp 535w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/000a6db563d448f76c5bba7dbfa410841faadf5f7c1e1bbfca5280eb03fbad36.png" alt="启用就行" loading="lazy" decoding="async" width="535" height="378" /></picture><figcaption>启用就行</figcaption></figure>
 <ul>
 <li>推荐：插件是dsh的核心功能，先添加索引源或安装插件市场，必要时可以装MCP。之后建议自己做，能接进工作流的插件才是好插件。</li>
 </ul>
@@ -729,8 +907,8 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 </ul>
 <h3 id="许愿式开发-bushi">许愿式开发 (bushi</h3>
 <p><a href="https://www.bilibili.com/video/BV1TsUgz2ER4">【合订本】xQc最癫狂的Vibe Coding名场面合集】</a></p>
-<figure><img src="blog-images/71e4127464f9614759b6c1f96969768930bb4fc5ba7f9151a462b9f3d74177b2.png" alt="游戏主播xqc，近期因奇特的开发方式热度较高" /><figcaption>游戏主播xqc，近期因奇特的开发方式热度较高</figcaption></figure>
-<figure><img src="blog-images/d4b26ee4f7a7cebb6be24e562ad1027e57e2483f0c7c519f2f4f6ac28c732a37.png" alt="" /></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/61c7de162432db7fad60b622a707b1d180367772eb7298e442a46a9fce0558a0.webp 960w, blog-images/c2d977520418bb350898b1e63e9c31b24358d13b3af68e737a77dbc2aedb8507.webp 1210w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/71e4127464f9614759b6c1f96969768930bb4fc5ba7f9151a462b9f3d74177b2.png" alt="游戏主播xqc，近期因奇特的开发方式热度较高" loading="lazy" decoding="async" width="1210" height="859" /></picture><figcaption>游戏主播xqc，近期因奇特的开发方式热度较高</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/26f2d6c2038ff8d4cbb619bf5d9bcc78b2d6eb81cd9ba6464745605e26bbf2f1.webp 960w, blog-images/acc59bca707f2f2d80c687c0a40779dc8a39142bb61a409ab19ab304bbb99bf4.webp 1219w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/d4b26ee4f7a7cebb6be24e562ad1027e57e2483f0c7c519f2f4f6ac28c732a37.png" alt="" loading="lazy" decoding="async" width="1219" height="901" /></picture></figure>
 <h2 id="拓展篇">拓展篇</h2>
 <h3 id="手机agent">手机agent</h3>
 <ul>
@@ -751,11 +929,11 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 <ul>
 <li>模型榜单：<a href="https://artificialanalysis.ai">AA榜单</a> （Claude野榜，测不准DeepSeek之榜） <a href="https://modeldial.com">社区榜单</a> （<a href="https://space.bilibili.com/434377496">人在B站</a>）</li>
 </ul>
-<figure><img src="blog-images/4719856ffbc761f800d2e89b8030cbe3c90064a0ceabbdcb57e023afe038d437.png" alt="Artificial Analysis Intelligence Index" /><figcaption>Artificial Analysis Intelligence Index</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/cdd8e7a0901d75d7704162bf148d7ebc81352e9358b1be3113b1bb0fcfb9e00c.webp 960w, blog-images/cdf5263e06995bc2d9c1695cc9d78f09b8e2a7bc11bb37018d1c4092960d3b24.webp 2464w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/4719856ffbc761f800d2e89b8030cbe3c90064a0ceabbdcb57e023afe038d437.png" alt="Artificial Analysis Intelligence Index" loading="lazy" decoding="async" width="2464" height="964" /></picture><figcaption>Artificial Analysis Intelligence Index</figcaption></figure>
 <ul>
 <li>
 <p>各模型特点概览
-<img src="blog-images/a0e158f131741e6652c0d4afad498cc807d11a0c0a4fad53e1a251c2048f4092.jpg" alt="0c271305c892d85cef2e8e203618cd0d" /></p>
+<picture><source type="image/webp" srcset="blog-images/607cef12665539210eaaf5dc12c9be3773f767a624db2f19b7c4813905fa6201.webp 960w, blog-images/c3ad2d6841b78eaf176875e6be0f472cc2e743a4cefb71651f79c0708092a87e.webp 1500w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/a0e158f131741e6652c0d4afad498cc807d11a0c0a4fad53e1a251c2048f4092.jpg" alt="0c271305c892d85cef2e8e203618cd0d" loading="lazy" decoding="async" width="1500" height="2109" /></picture></p>
 </li>
 <li>
 <p>首先支持国产：DeepSeek, Kimi, Minimax, Qwen, GLM, Step等</p>
@@ -766,12 +944,12 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 <li>来自OpenAI，2022年11月30 日该公司发布<code>GPT-3.5</code></li>
 <li>主要模型系列：6.3 Astra, 6.2 Sol, 6.1 terra, 6 Luna</li>
 <li>GPT因其防御性表述过重而被诟病，该问题在6.3 astra之后改善
-<img src="blog-images/dc2ed79169ad2e701835cef562543129e4c951ba7321e115c09f3fccb436c611.jpg" alt="图片" /></li>
+<picture><source type="image/webp" srcset="blog-images/d6573a9b662d64dacaf571f402f8391afd60270f474ce02cb5dbfde99ce93382.webp 1134w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/dc2ed79169ad2e701835cef562543129e4c951ba7321e115c09f3fccb436c611.jpg" alt="图片" loading="lazy" decoding="async" width="1134" height="1388" /></picture></li>
 </ul>
 </li>
 </ul>
-<figure><img src="blog-images/2076c441ee88ffca079c52d192ded607f677589a8ac1938647bd670f5376adc4.jpg" alt="防御龙的由来，6.2sol最明显" /><figcaption>防御龙的由来，6.2sol最明显</figcaption></figure>
-<figure><img src="blog-images/93cae20d31a9cc06d505d401bab95cca944322061c262ef5e0a5ee410fadf0e2.png" alt="2026年12月13号，GPT发明数学工具 算术张量几何，当之无愧世一模" /><figcaption>2026年12月13号，GPT发明数学工具 算术张量几何，当之无愧世一模</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/a54e809932270be82952a1288589d40dc24826968add06534fa58e943cdd1218.webp 600w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/2076c441ee88ffca079c52d192ded607f677589a8ac1938647bd670f5376adc4.jpg" alt="防御龙的由来，6.2sol最明显" loading="lazy" decoding="async" width="600" height="600" /></picture><figcaption>防御龙的由来，6.2sol最明显</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/c47302ca883618e260202db09fcc75562cc4e12f0aaf21fc394068e359e95e7f.webp 886w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/93cae20d31a9cc06d505d401bab95cca944322061c262ef5e0a5ee410fadf0e2.png" alt="2026年12月13号，GPT发明数学工具 算术张量几何，当之无愧世一模" loading="lazy" decoding="async" width="886" height="857" /></picture><figcaption>2026年12月13号，GPT发明数学工具 算术张量几何，当之无愧世一模</figcaption></figure>
 <ul>
 <li>Claude：前端神，营销强，封号王，Claude大小姐
 <ul>
@@ -786,7 +964,7 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 </ul>
 </li>
 </ul>
-<figure><img src="blog-images/03fa6506163049ee3919ecc8cce0ad2ddedf617355d2a5d4262d246d5008e6da.png" alt="如图" /><figcaption>如图</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/3aa22436cc15d13f67dc841d6dac7094ca7a6839b9644d8a6079822151d67b71.webp 923w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/03fa6506163049ee3919ecc8cce0ad2ddedf617355d2a5d4262d246d5008e6da.png" alt="如图" loading="lazy" decoding="async" width="923" height="906" /></picture><figcaption>如图</figcaption></figure>
 <ul>
 <li>Gemini：讲人话，极其猫，大文豪，北美大豆包（旧）
 <ul>
@@ -800,11 +978,11 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 </ul>
 </li>
 </ul>
-<figure><img src="blog-images/5c74f424f4e17bb4286bbf5601b5ec241a9ef5e437b354e839f851e81bfcbc59.jpg" alt="各模型更新状态" /><figcaption>各模型更新状态</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/86558431b21e61d294e0f303e91724e7a7357bac2c1d65464d6ee7eb5e842f6d.webp 960w, blog-images/616ebdf73b4c8638c9904677b35f09f730ceca2d3e865733a9e41e22e0a997d6.webp 1752w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/5c74f424f4e17bb4286bbf5601b5ec241a9ef5e437b354e839f851e81bfcbc59.jpg" alt="各模型更新状态" loading="lazy" decoding="async" width="1752" height="897" /></picture><figcaption>各模型更新状态</figcaption></figure>
 <ul>
 <li>
 <p>生图模型（非代码作图）</p>
-<figure><img src="blog-images/e6ce73b521859d6fecddb2ea9221fe7deb2d3ddb7541d32c8601c2082f158cbb.png" alt="如图" /><figcaption>如图</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/5aa459d50700c716afe33275a310c8349d89d0a634e5ae0fc479b409df3ee8b1.webp 673w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/e6ce73b521859d6fecddb2ea9221fe7deb2d3ddb7541d32c8601c2082f158cbb.png" alt="如图" loading="lazy" decoding="async" width="673" height="533" /></picture><figcaption>如图</figcaption></figure>
 <ul>
 <li>
 <p>GPT Image 2.6 Sunburst, GPT Image 2.6 Flare, Nano Banana 3</p>
@@ -818,7 +996,7 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 </ul>
 </li>
 </ul>
-<figure><img src="blog-images/a795b21006874ccd93396b9fa2c5f3022385b9bcf18f838e30246a60bc08c3d3.png" alt="如图" /><figcaption>如图</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/34822f53fa88279ed412201ea8c2a434a93f2f893c984ee98396e8eb0cedeeb9.webp 960w, blog-images/7919f0f18953bcb489521284e0531c4abf19b78dbfb300d34c62830d0da6be29.webp 2440w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/a795b21006874ccd93396b9fa2c5f3022385b9bcf18f838e30246a60bc08c3d3.png" alt="如图" loading="lazy" decoding="async" width="2440" height="1174" /></picture><figcaption>如图</figcaption></figure>
 <ul>
 <li>
 <p>视频模型（非代码作图）</p>
@@ -841,8 +1019,8 @@ description: 当用户需要阅读论文并整理阅读笔记时使用。
 </ul>
 </li>
 </ul>
-<figure><img src="blog-images/f2162b3485cdd03e943f46978ec8c6418130341222502f1e9883e608dfd39219.png" alt="GPT的鹈鹕" /><figcaption>GPT的鹈鹕</figcaption></figure>
-<figure><img src="blog-images/cbfe944723d73dd41539e8f74065e3ee06bc9887bebd46bd74c1487ca5630e6e.gif" alt="豆包的鹈鹕" /><figcaption>豆包的鹈鹕</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/f59e771a31f7359e63e7966a9e0eee471be5a434ec201d3327572fee10b8fa01.webp 626w" sizes="auto, (max-width: 52rem) 90vw, 50rem"><img src="blog-images/f2162b3485cdd03e943f46978ec8c6418130341222502f1e9883e608dfd39219.png" alt="GPT的鹈鹕" loading="lazy" decoding="async" width="626" height="596" /></picture><figcaption>GPT的鹈鹕</figcaption></figure>
+<figure><img src="blog-images/cbfe944723d73dd41539e8f74065e3ee06bc9887bebd46bd74c1487ca5630e6e.gif" alt="豆包的鹈鹕" loading="lazy" decoding="async" width="598" height="436" /><figcaption>豆包的鹈鹕</figcaption></figure>
 <h3 id="harness介绍">harness介绍</h3>
 <ul>
 <li>
