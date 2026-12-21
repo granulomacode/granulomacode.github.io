@@ -1,0 +1,887 @@
+<!-- generated: personal-blog/build.py -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'sha256-3342TWEYzmDBVmkHHugLbp2vLvyu/8z0CxlACv/3UwQ='; font-src data:; img-src 'self' file: data:; script-src 'sha256-37V7mKQLU6R1/Hd5eIO4xNWo/981jAPsrwpowIpdUbE='; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>面向大众的Agent入门手册 · 基本方法 · GranulomaCode</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAA10lEQVR42u2ZsRHCMBAEJUpSC27CCV04UgGO6IKEJmhBLUEK5sGH/61hmN3MHlmaC1b/knMSGcp0e3y+tlO23qVghjKdF2scrXGH9CcQBHYiWzJ5xLbma2N9+rZc5hy9eeAIQWBd9s3SWRKr76I7ChwhCKzIrg70SNzGWhfjZs98yE4QCJLdkukLEaUztrqhvKnsL2vgCEFgQxuvVmfPwp4qTmUnCOx4Zu/RsnNBRxD40Ta+x2WcelTAEYJA0AWdp+r2+EePIwSBINnVChstsTofjhAEPnMH1I7UR2pD46MAAAAASUVORK5CYII=">
+  <style>/* GranulomaCode 专用的本地点阵字形，内嵌以便 file:// 阅读。 */
+@font-face {
+  font-family: 'Granuloma Pixel';
+  src: url(data:font/woff;base64,d09GRgABAAAAAAQEAAoAAAAABmAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAADgAAABgR/tGiWNtYXAAAAG8AAAAVAAAAGwBxAJAZ2x5ZgAAAiwAAAESAAACio02/5RoZWFkAAAA9AAAADYAAAA2MCvDvmhoZWEAAAEsAAAAIAAAACQF4gJsaG10eAAAAZwAAAAeAAAALhbAAABsb2NhAAACEAAAABoAAAAaBDkDkW1heHAAAAFMAAAAFwAAACAADwAgbmFtZQAAA0AAAAC3AAABdLxZIB9wb3N0AAAD+AAAAAwAAAAgAAMAAAABAAAAAQAA3MgsYV8PPPUAAwQAAAAAAOdKwAMAAAAA50rAAwAAAAACgALAAAAAAwACAAAAAAAAeJxjYGRgYE74n8DAwHSAgYHBgamBgZEBFXADAFcBA1R4nGNgZGBg4GGQY2BiAAEIiQQABMEAMAB4nGNgZhJgnMDAysDCQBgwInPs7e3tGRgYnBlKmRP+JzAwMCcwLIDJMTEwHWBgYFBgYAAAv60GDnicY2JgYGBqgGDGAwwMTAwIzOgAZUPFGRgATPYC1QAAeJw9zLEJgDAYROGnUUy6FG5k4Qq2gnaCEHCQzCA4hI2jnfBHvObBVxxQAw7ocVTWhgmIRPOBkZmVncQh/bKwFdGjW6cuUFa2jzL/tSPQ4l+FeRP5AAAAAAApAE8AYwCEAJ0AtgDIAOMBAwElAUUAAHicdVG7akMxDD32VjIEU0SH0sGYkrkI7+fT9Gn6sThFurnJDaUYDzY6T6EAQGV1fAE6xxxNp84uKmN2GU2lzzF7G2IkWYx2A1ngJd9O0sjlNFtO4Mn4+T+jyh8+e2Wj7VzFKnACfpqKJnI0ozsrYmo5UHPOK9Agm6rOHke0jTnkonMEP25I2+7O1Fg8KgXD+amkbbS7Gs1Sjyssh+YLQiNl5GybHmPeLBItY+ECeUegOt42xIj56MHJCru6HZKcHrxbCvnWlhlI3uAePriMVvbOoyc5uN8T5Ak7eS1jbEGWxX325zjjY1cN9KO9XGQUtwez1C+4ZoHGg/Mz3o/Ou3QZUu4biOWWQ4JYfvz+AsWkivAAAHichY29CoJQGIYfU4socggcwykIUhS6h6BJGtrPcDDhqHDE8EqauoquMJSDWQ29w8fD+8MHLLlj0cnC62+nCTM8wzZrfMPOqOOyYGd4is8BG8uZY7HhZHjCiqthmy03w86o4+LzMDxlz/OoRdmoqhBBmrdSnWXWKKG/3CCJ4ovUdV6VHQ5pH4ZmwxGNoKRBUVEgCEjJaZEozkiyPhP86wYkRMRckGhqcirKwf3dvpfh558XtVA8IAB4nGNgZsALAAB9AAQ=) format('woff');
+  font-display: swap;
+}
+:root {
+  --paper: #fbfafc;
+  --ink: #242032;
+  --blue: #433274;
+  --muted: #5e586e;
+  --eosin: #ce587a;
+  --berry: #ae3676;
+  --selection: #d3cede;
+  --rose-tint: #f4e2e9;
+  --line: #dbd8df;
+  --tint: #f0eef4;
+  --font: 'PingFang SC', '苹方-简', 'Microsoft YaHei', sans-serif;
+  font: 100%/1.7 var(--font);
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+::selection { color: var(--ink); background: var(--selection); }
+body { width: min(88%, 71rem); margin: 0 auto; overflow-wrap: anywhere; }
+h1, h2, h3, p, ol { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; }
+:is(a, summary):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+button, input, select, textarea, pre, code { font-family: inherit; }
+
+/* 站标和阅读入口 */
+.mast, .brand, .read, .back { display: flex; align-items: center; color: var(--blue); }
+.brand, .entry, .back { text-decoration: none; }
+.mast { justify-content: space-between; gap: .75rem; padding-block: clamp(1.25rem, 3vw, 2.75rem); }
+.brand { gap: .8rem; font: 2rem/1 'Granuloma Pixel', var(--font); white-space: nowrap; }
+.brand-end { display: inline-block; transform: rotate(-13deg); transform-origin: 50% 60%; }
+.contact { position: relative; flex: none; }
+.contact summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.contact summary::-webkit-details-marker { display: none; }
+.contact summary::after {
+  content: '';
+  width: .75rem;
+  height: .75rem;
+  color: var(--eosin);
+  background: linear-gradient(currentColor 0 0) center / 100% 25% no-repeat,
+              linear-gradient(currentColor 0 0) center / 25% 100% no-repeat;
+}
+.contact[open] summary::after { background-size: 100% 25%, 0 0; }
+.contact summary:hover, .contact[open] summary { color: var(--berry); }
+.contact .email {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .4rem);
+  z-index: 1;
+  width: max-content;
+  max-width: 90vw;
+  padding: 0 0 .5rem .5rem;
+  text-align: right;
+}
+.pixel-mark, .stain { image-rendering: pixelated; }
+.pixel-mark { flex: none; }
+.read, .back { width: fit-content; min-height: 44px; gap: .65rem; white-space: nowrap; font-weight: 600; }
+.arrow {
+  flex: none;
+  width: 21px;
+  height: 15px;
+  background: currentColor;
+  clip-path: polygon(9px 0, 15px 0, 15px 3px, 18px 3px, 18px 6px, 21px 6px,
+    21px 9px, 18px 9px, 18px 12px, 15px 12px, 15px 15px, 9px 15px, 9px 12px,
+    12px 12px, 12px 9px, 0 9px, 0 6px, 12px 6px, 12px 3px, 9px 3px);
+}
+.back .arrow { transform: scaleX(-1); }
+.back:is(:hover, :focus-visible) .arrow { color: var(--eosin); }
+.highlight { background: linear-gradient(var(--rose-tint), var(--rose-tint)) no-repeat right 90% / min(100%, 3.8em) 24%; }
+
+/* 首页：整行可点击，最新文章旁放切片点阵。 */
+.catalog { list-style: none; padding: 0 0 3rem; }
+.entry {
+  -webkit-tap-highlight-color: transparent;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 3rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  border-bottom: 2px dotted var(--line);
+}
+.entry h2, .title-block h1 { color: var(--blue); font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.entry h2 { font-size: clamp(1.5rem, 2.65vw, 2rem); line-height: 1.35; }
+.entry:not(.lead) .highlight { background-size: 0 24%; }
+.read {
+  position: relative;
+  isolation: isolate;
+  font-size: clamp(1.2rem, 1.65vw, 1.35rem);
+  font-weight: 700;
+}
+.read::after {
+  content: '';
+  position: absolute;
+  inset: 0 -.55em;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--eosin);
+  opacity: 0;
+  transform: scaleX(.78);
+}
+.entry:focus-visible .read { color: var(--paper); }
+.entry:focus-visible .read::after { opacity: 1; transform: scaleX(1); }
+.entry:focus-visible :is(.details, .stain) { filter: brightness(.88); }
+.entry:not(.lead):focus-visible .highlight { background-size: min(100%, 3.8em) 24%; }
+@media (hover: hover) {
+  .read:hover { color: var(--paper); }
+  .read:hover::after { opacity: 1; transform: scaleX(1); }
+  .entry:hover :is(.details, .stain) { filter: brightness(.88); }
+  .entry:not(.lead):hover .highlight { background-size: min(100%, 3.8em) 24%; }
+}
+@media (any-pointer: coarse) {
+  .entry:active h2 { color: var(--berry); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .entry:hover :is(.details, .read, .stain) { transform: translate(4px, -3px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entry:not(:active) h2 { transition: color .12s ease-out; }
+  .entry :is(.details, .stain) { transition: transform .2s ease-out, filter .2s ease-out; }
+  .entry .read { transition: transform .2s ease-out, color .24s ease-in-out; }
+  .read::after { transition: opacity .28s ease-in-out, transform .28s ease-out; }
+}
+.details p { margin-top: .85rem; max-width: 42rem; color: var(--muted); font-size: 1.08rem; line-height: 1.85; }
+.home-quote { padding-inline-start: 1.3em; text-wrap: balance; }
+.home-quote q { quotes: '“' '”'; word-break: keep-all; }
+.home-quote q::before, .home-quote q::after {
+  color: var(--eosin);
+  font: bold 1.9em/0 Georgia, 'Times New Roman', serif;
+  vertical-align: -.28em;
+}
+.home-quote q::before { margin-inline: -.68em .1em; }
+.lead {
+  grid-template-columns: minmax(0, 1fr) 32%;
+  column-gap: 4%;
+  padding-block: clamp(2rem, 5.5vw, 5rem) clamp(3rem, 7vw, 6rem);
+}
+.lead h2 { font-size: clamp(2.6rem, 5.5vw, 4.8rem); line-height: 1.22; }
+.lead .medium { font-size: clamp(2.2rem, 4.35vw, 3.5rem); }
+.lead .long { font-size: clamp(1.85rem, 3.35vw, 2.75rem); }
+.lead .details { align-self: end; }
+.lead p { margin-top: 1.45rem; max-width: 33em; font-size: clamp(1.08rem, 1.6vw, 1.22rem); }
+.lead .read { grid-column: 1; grid-row: 2; align-self: start; margin-top: 1.65rem; margin-left: .35rem; }
+.stain { grid-column: 2; grid-row: 1 / 3; width: 100%; height: auto; }
+.empty { padding-block: 3rem; }
+
+/* 文章标题和正文共用右栏；短文没有小标题时居中阅读。 */
+.reading { --reading-top: calc(var(--toolbar-height, 0px) + 1.25rem); margin: 1rem auto 0; }
+.reading:not(.with-chapters) { max-width: 49rem; }
+.with-chapters {
+  display: grid;
+  grid-template-columns: minmax(14rem, 25%) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(2rem, 5.2vw, 4.75rem);
+  align-items: start;
+}
+.title-block, .prose { grid-column: 2; }
+.title-block { width: fit-content; max-width: 100%; padding-bottom: clamp(1.8rem, 3.1vw, 2.7rem); }
+.title-block h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.32; }
+.title-block h1.long { font-size: clamp(1.5rem, 2.25vw, 2.1rem); }
+.dedication { margin-top: .45rem; text-align: center; }
+.signoff { grid-column: 2; margin-block: 2.5rem .5rem; text-align: center; }
+.dedication, .email {
+  color: #914467;
+  font: italic clamp(1.35rem, 2.2vw, 1.8rem)/1.35 'Apple Chancery', 'Monotype Corsiva', Z003, Georgia, serif;
+}
+.email { text-decoration: none; font-size: clamp(1.2rem, 1.9vw, 1.55rem); }
+.email:is(:hover, :focus-visible) { color: var(--berry); text-decoration: underline; }
+.outline {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  position: sticky;
+  top: var(--reading-top);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--reading-top) - 1.25rem);
+  padding-top: .55rem;
+}
+.chapters-head {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding-bottom: .8rem;
+  border-bottom: 2px dotted var(--line);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--blue);
+}
+.chapters-head::before {
+  content: '';
+  width: 18px;
+  height: 15px;
+  background: repeating-linear-gradient(currentColor 0 3px, transparent 3px 6px);
+  mask: linear-gradient(to right, black 3px, transparent 3px 6px, black 6px);
+}
+.chapters { padding: .6rem .5rem .4rem 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #c6c0d5 transparent; }
+.chapter-list { list-style: none; padding: 0; }
+.chapter > a { display: block; padding: .34rem .45rem; color: var(--muted); font-size: .95rem; line-height: 1.5; text-decoration: none; }
+.chapters > ol > li + li { margin-top: .55rem; }
+.chapters > ol > li > a { display: flex; gap: .65rem; align-items: baseline; font-weight: 600; color: var(--blue); font-size: 1.05rem; }
+.chapters > ol > li > a::before { content: ''; width: .5rem; height: .5rem; flex: none; background: var(--eosin); transform: translateY(-.08em); }
+.chapter .chapter-list { margin-left: .65rem; padding-left: .55rem; border-left: 1px solid var(--line); }
+.chapter > a:is(:hover, :focus-visible) { background: var(--tint); color: var(--blue); }
+.chapter > a:focus-visible { outline-offset: -2px; }
+
+/* 正文 */
+.prose {
+  --selection: var(--rose-tint);
+  min-width: 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.175rem);
+  line-height: 1.9;
+}
+.prose, .prose :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: var(--reading-top); }
+.prose :is(h1, h2, h3, h4, h5, h6) { color: var(--blue); font-weight: 600; line-height: 1.4; margin: 1.75em 0 .6em; }
+.prose h2 { font-size: 1.52em; }
+.prose h2::before { content: ''; display: inline-block; width: .38em; height: .38em; margin: 0 .45em .12em 0; background: var(--eosin); }
+.prose h3 { font-size: 1.23em; }
+.prose h2 + h3 { margin-top: 1.15em; }
+.prose :is(h4, h5, h6) { font-size: 1.08em; }
+.prose p { margin-block: 1em; }
+.prose > :first-child { margin-top: 0; }
+.prose :is(ol, ul) { padding-left: 1.45em; }
+.prose li + li { margin-top: .4em; }
+.prose li::marker { color: var(--muted); }
+.prose img { display: block; max-width: 100%; height: auto; margin-block: .85em; }
+.prose figure { margin: 1.6em 0; text-align: center; }
+.prose figure img { margin: 0 auto; }
+.prose figcaption { margin-top: .55em; color: var(--muted); font-size: .88em; line-height: 1.6; }
+.prose figure[data-align="left"] { text-align: left; }
+.prose figure[data-align="right"] { text-align: right; }
+.prose figure[data-align="left"] img { margin-left: 0; }
+.prose figure[data-align="right"] img { margin-right: 0; }
+.prose a { color: var(--blue); text-decoration-color: var(--blue); text-decoration-thickness: .09em; }
+.prose a:hover { text-decoration-color: var(--eosin); }
+.prose blockquote { margin-inline: 0; padding-left: 1.1em; border-left: 3px solid var(--line); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose :is(td, th) { border: 1px solid var(--line); padding: .35em .7em; }
+code { padding: .08em .25em; background: var(--tint); font-size: .94em; }
+
+/* 代码块的窗口栏仅作装饰，复制时只会选中代码。 */
+.prose pre {
+  position: relative;
+  margin-block: 1.35em;
+  border-radius: .8rem;
+  background: #211f2e;
+  color: #eae8f4;
+  box-shadow: 0 5px 14px #3023451a;
+  font: clamp(.875rem, 1.2vw, 1rem)/1.7 'SF Mono', 'Cascadia Mono', Consolas, monospace, var(--font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.prose pre::before {
+  content: '';
+  display: block;
+  height: 2.35rem;
+  border-radius: .8rem .8rem 0 0;
+  border-bottom: 1px solid #ffffff0d;
+  background: #302d40;
+}
+.prose pre::after {
+  content: '';
+  position: absolute;
+  top: 1.175rem;
+  left: 1rem;
+  transform: translateY(-50%);
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: #ff605c;
+  box-shadow: 1.15rem 0 #ffbd44, 2.3rem 0 #28c840;
+}
+.prose pre > code {
+  display: block;
+  padding: 1em clamp(.85rem, 2vw, 1.4rem) 1.15em;
+  background: transparent;
+  font-size: inherit;
+}
+.prose pre > code::before {
+  position: absolute;
+  inset: 0 1rem auto auto;
+  font: 500 .75rem/2.35rem 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+  color: #c8c3dc;
+  letter-spacing: .06em;
+  user-select: none;
+}
+.prose pre > .language-json::before { content: 'JSON'; }
+.prose pre > .language-markdown::before { content: 'Markdown'; }
+.prose pre > .language-plain::before { content: 'Text'; }
+footer { margin-block: 3.5rem 2rem; padding-top: 1.2rem; border-top: 2px dotted var(--line); }
+
+@media (max-width: 52rem) {
+  body { width: min(90%, 42rem); }
+  .with-chapters { display: block; }
+  .title-block { padding-bottom: 1.35rem; }
+  .title-block h1 { font-size: clamp(1.45rem, 7.4vw, 2.65rem); }
+  .title-block h1.long { font-size: clamp(1.1rem, 5vw, 1.9rem); }
+  .outline { position: static; max-height: 34svh; margin-bottom: 1.8rem; padding-top: 0; border-bottom: 2px dotted var(--line); }
+  .chapters-head { padding-bottom: .55rem; }
+  .chapters { padding-top: .4rem; }
+  .entry { column-gap: 1.25rem; }
+  .details p, .lead p { font-size: 1rem; }
+  .lead { grid-template-columns: minmax(0, 1fr) 32%; }
+}
+@media (max-width: 38rem) {
+  .entry { grid-template-columns: 1fr auto; padding-block: 1.9rem; }
+  .lead { padding-top: 1.15rem; }
+  .entry .details { grid-column: 1 / -1; }
+  .lead p { margin-top: 1rem; }
+  .lead .read { margin-top: 1rem; margin-left: 0; }
+  .brand { gap: .55rem; font-size: clamp(1.375rem, 6.5vw, 1.75rem); }
+  .contact summary { font-size: 1rem; gap: .35rem; }
+  .contact .email { font-size: 1.15rem; }
+  .mast:has(.contact[open]) { padding-bottom: 2.25rem; }
+  .pixel-mark { width: 40px; height: 40px; }
+  .stain { grid-column: 2; grid-row: 2; justify-self: end; width: min(39vw, 11.5rem); margin-top: .85rem; }
+  .reading { margin-top: .4rem; }
+  .chapter .chapter-list { margin-left: .65rem; padding-left: .4rem; }
+  footer { margin-top: 2.5rem; }
+}
+@media (max-width: 26rem) {
+  .mast { gap: .45rem; }
+  .mast .back { justify-content: end; min-width: 2.5rem; }
+  .mast .back .arrow + span { display: none; }
+}
+</style>
+</head>
+<body>
+  
+  
+  
+  <header class="mast">
+    <a class="brand" href="index.html">
+      <img class="pixel-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAA10lEQVR42u2ZsRHCMBAEJUpSC27CCV04UgGO6IKEJmhBLUEK5sGH/61hmN3MHlmaC1b/knMSGcp0e3y+tlO23qVghjKdF2scrXGH9CcQBHYiWzJ5xLbma2N9+rZc5hy9eeAIQWBd9s3SWRKr76I7ChwhCKzIrg70SNzGWhfjZs98yE4QCJLdkukLEaUztrqhvKnsL2vgCEFgQxuvVmfPwp4qTmUnCOx4Zu/RsnNBRxD40Ta+x2WcelTAEYJA0AWdp+r2+EePIwSBINnVChstsTofjhAEPnMH1I7UR2pD46MAAAAASUVORK5CYII=" alt="" width="50" height="50">
+      <span class="brand-name">GranulomaCod<span class="brand-end">e</span></span>
+    </a>
+    
+    <a class="back" href="index.html" aria-label="返回首页"><span class="arrow" aria-hidden="true"></span><span>返回首页</span></a>
+    
+  </header>
+  
+  <main>
+    <article class="reading with-chapters">
+      <header class="title-block">
+        <h1 class="long"><span class="highlight">面向大众的Agent入门手册 · 基本方法</span></h1>
+        <p class="dedication">Dedicated to Miss Zhang</p>
+      </header>
+      
+      <div class="outline">
+        <div class="chapters-head">文章目录</div>
+        <nav class="chapters" aria-label="文章目录"><ol class="chapter-list">
+    
+    <li class="chapter chapter--h2">
+      <a href="#a-good-harness-pi">A good harness: Pi</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#git%E5%AE%89%E8%A3%85">Git安装</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#nodejs%E5%AE%89%E8%A3%85pi-web%E4%B8%8D%E7%94%A8%E8%A3%85%E8%BF%99%E4%B8%AA">Node.js安装（Pi Web不用装这个）</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#pi%E7%9A%84%E5%AE%89%E8%A3%85">Pi的安装</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#pi-web%E7%9A%84%E5%AE%89%E8%A3%85">Pi Web的安装</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%AD%A3%E7%A1%AE%E7%9A%84%E5%AE%89%E8%A3%85%E6%96%B9%E5%BC%8F%E4%B8%8A%E9%9D%A2%E9%83%BD%E4%B8%8D%E7%94%A8%E7%9C%8B%E7%9C%8B%E8%BF%99%E4%B8%AA%E5%B0%B1%E8%A1%8C">正确的安装方式（上面都不用看，看这个就行）</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E8%BF%9C%E7%A8%8B%E6%8E%A7%E5%88%B6">远程控制</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#prompt-well">Prompt well</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%86%99%E5%A5%BD%E6%8F%90%E7%A4%BA%E8%AF%8D">为什么要写好提示词</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%A6%82%E4%BD%95%E5%86%99%E5%87%BA%E5%A5%BD%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D">如何写出好的提示词</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E7%95%AA%E5%A4%96%E7%AF%87">番外篇</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#skill-it">SKILL it</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BD%A0%E6%98%AF%E5%90%A6%E9%9C%80%E8%A6%81%E6%8A%80%E8%83%BD">你是否需要技能</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%8A%8A%E5%B7%A5%E4%BD%9C%E6%B5%81%E5%8F%98%E6%88%90skill">把工作流变成SKILL</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%BC%80%E8%8D%92%E6%9C%9Fskill">开荒期SKILL</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#make-agentsmd">Make AGENTS.md</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BB%80%E4%B9%88%E5%86%85%E5%AE%B9%E8%AF%A5%E5%86%99%E5%85%A5agentsmd">什么内容该写入AGENTS.md</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#agentsmd%E8%AF%A5%E6%94%BE%E5%9C%A8%E4%BB%80%E4%B9%88%E4%BD%8D%E7%BD%AE">AGENTS.md该放在什么位置</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%B8%90%E8%BF%9B%E5%BC%8F%E6%8A%AB%E9%9C%B2">渐进式披露</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#grill">Grill</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BB%8B%E7%BB%8D">介绍</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">使用方法</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%B1%80%E9%99%90%E6%80%A7">局限性</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#plan">Plan</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BB%8B%E7%BB%8D-1">介绍</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95-1">使用方法</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%B1%80%E9%99%90%E6%80%A7-1">局限性</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#sdd">SDD</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BB%8B%E7%BB%8D-2">介绍</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95-2">使用方法</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%B1%80%E9%99%90%E6%80%A7-2">局限性</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#loop">Loop</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BB%8B%E7%BB%8D-3">介绍</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95-3">使用方法</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E5%B1%80%E9%99%90%E6%80%A7-3">局限性</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#multi-agent">Multi-Agent</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BB%8B%E7%BB%8D-4">介绍</a>
+      
+    </li>
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95-4">使用方法</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84">项目结构</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E6%8E%A8%E8%8D%90">推荐</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+    <li class="chapter chapter--h2">
+      <a href="#%E5%AD%A6%E4%B9%A0%E6%9B%B4%E5%A4%9A">学习更多</a>
+      <ol class="chapter-list">
+    
+    <li class="chapter chapter--h3">
+      <a href="#%E7%94%9F%E6%88%90%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%8D%97%E4%BA%AC%E5%A4%A7%E5%AD%A6">生成式软件工程【南京大学】</a>
+      
+    </li>
+    
+  </ol>
+    </li>
+    
+  </ol></nav>
+      </div>
+      
+      <div class="prose" id="article:body" tabindex="-1"><h2 id="a-good-harness-pi">A good harness: Pi</h2>
+<h3 id="git安装">Git安装</h3>
+<ul>
+<li>Pi主要通过bash调用工具，但windows上不自带bash，所以要先安装Git</li>
+<li>下载链接：<a href="https://git-scm.com/install/windows">https://git-scm.com/install/windows</a> 进去之后直接点这个</li>
+<li>安装：一直继续就行</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/6c68d4f8e6814824f65f8e41508cdecd6081a3d9ff55fe2d5e6682bea59e00a3.webp 800w, blog-images/24fbec8eaf534dbd9d53f25c6c2159e6e65513f1ddcff34d2fe8c5bb08f3b686.webp 1000w, blog-images/429be55ace0733e34d75f6220a16cc0021a682cae39501fdcdd2c468cf9aa9d5.webp 1200w, blog-images/559bd32569f40fbf9db07e739d92d49a83d4c70b73c9652b8b96fe92b7ea8c0e.webp 1600w" sizes="(max-width: 52rem) 90vw, 49rem"><img src="blog-images/5719cdf341c519288d14b8759c2d39d61c34aee2998060e4e7329c84ecc13d6f.png" alt="" loading="eager" decoding="async" fetchpriority="high" width="1765" height="865" /></picture><figcaption>`Click here to download`</figcaption></figure>
+<h3 id="nodejs安装pi-web不用装这个">Node.js安装（Pi Web不用装这个）</h3>
+<ul>
+<li>
+<p>Node类似于Python，让你的电脑具备运行某些代码的能力。因为我们要用到<code>npm</code>这个安装命令，所以需要先下载并安装Node.js</p>
+</li>
+<li>
+<p>下载链接：<a href="https://nodejs.org/dist/v26.15.1/node-v26.15.1-x64.msi">https://nodejs.org/dist/v26.15.1/node-v26.15.1-x64.msi</a> 或者打开 <a href="https://nodejs.org/zh-cn/download">https://nodejs.org/zh-cn/download</a>，点击 <code>Windows安装程序(.msi)</code></p>
+</li>
+<li>
+<p>安装：一直继续就行</p>
+<figure><picture><source type="image/webp" srcset="blog-images/4af3c63114a77d49b035b09c3c2859196907ff72e8beeedaebd1c2a19d4731d2.webp 800w, blog-images/6a4cef432a4b0e840d29d4abc2a56a94eacd00b3551e64b4d66e6467e7a7c188.webp 1000w, blog-images/06c5b2939386d0dc66f5c5752448ed24af135848616998e9f7d358f42d058673.webp 1144w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/058ea185a5249ceed290d7e9842a3673e295ad420218936cf6facc64cd4d0882.png" alt="如果你是windows的话，配置按这里写的就行" loading="lazy" decoding="async" width="1144" height="1015" /></picture><figcaption>如果你是windows的话，配置按这里写的就行</figcaption></figure>
+</li>
+</ul>
+<h3 id="pi的安装">Pi的安装</h3>
+<ul>
+<li>介绍：Pi（Pi agent）是一款开源的智能体，特点是工具极简，自定义强，论文显示众多模型在Pi上的表型优异。官网是：<a href="https://pi.dev">https://pi.dev</a></li>
+<li>安装：打开终端（搜索<code>cmd</code>或者终端应该都行），输入以下命令并回车。</li>
+</ul>
+<pre><code class="language-bash">npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+</code></pre>
+<ul>
+<li>
+<p>使用：在终端中输入<code>pi</code>，回车即可</p>
+<figure><picture><source type="image/webp" srcset="blog-images/82ff60426028c2d75d80cdb0aaefbe889702505ad865fc23c6d83f4e19bba92e.webp 800w, blog-images/d370b23f86f6b0bfb9690451a27730ada403aa764890fb364a17dcd2616dc034.webp 1000w, blog-images/7f65858013a47ce1d9fa435e3cd9bacf5ddf7882a788a512032aaeeb25e0d03d.webp 1200w, blog-images/56d52274bfebbfe9764509a3b53f4598db46162198a7603ffee5be3baac97f25.webp 1353w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/e25d6023cf6ee15025cef241876fd56db3194067dd449e762a3a61c0a6ef10ec.png" alt="在终端中输入 pi ，回车即可" loading="lazy" decoding="async" width="1353" height="923" /></picture><figcaption>在终端中输入 pi ，回车即可</figcaption></figure>
+</li>
+</ul>
+<h3 id="pi-web的安装">Pi Web的安装</h3>
+<ul>
+<li>介绍：Pi是一个TUI（Terminal User Interface, 终端用户界面），操作起来不够方便。Pi Web给Pi做了一个前端，给他套上一层轻量的GUI（Graphic User Interface，图形用户界面），本质上还是用的Pi，而且丝毫不影响上下文，十分推荐。</li>
+<li>下载并安装：<a href="https://github.com/agegr/pi-web/releases/latest/download/Pi-Web-windows-x64.zip">https://github.com/agegr/pi-web/releases/latest/download/Pi-Web-windows-x64.zip</a>（直链）或者<a href="https://agegr.github.io/pi-web/">https://agegr.github.io/pi-web/</a> 进去后点下面这个。安装步骤下面图片上写有</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/57bd3339fc119f8c76182c38a0d3b804b414e990f40a18b0d25e6104a4094ecd.webp 800w, blog-images/f48c4f61b01c27846d1b44db7374b95775cbbed9db1d43b72e586e53e268876f.webp 1000w, blog-images/60e42e9efdbb0cca480f7d2557778e1aa7db9c4ec89c6559422c4e3258fad88f.webp 1200w, blog-images/5fdf3859e26ff732aeb995321065a8e6e6e4614e509fc32e39dc2c2d47b05d3b.webp 1600w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/4421636c277b7a9ca2341f3609a4cd55483f6fc7fde08326f5e04b0e885b3f04.png" alt="Windows直接点左边这个x64，如果遇到网络问题我把压缩包发给你" loading="lazy" decoding="async" width="2010" height="1112" /></picture><figcaption>Windows直接点左边这个x64，如果遇到网络问题我把压缩包发给你</figcaption></figure>
+<h3 id="正确的安装方式上面都不用看看这个就行">正确的安装方式（上面都不用看，看这个就行）</h3>
+<ul>
+<li>第一步：打开Workbuddy（国际版免费用，国内版每天100积分）</li>
+<li>第二步：输入下面指令并回车</li>
+</ul>
+<pre><code>帮我安装pi web，链接是https://github.com/agegr/pi-web/releases/latest/download/Pi-Web-windows-x64.zip。我需要bash，所以同时帮我安装好git，如果需要node.js也帮我安装好，如果还要装pi也直接帮我装好。所有位置你都选一个你认为最好的，模型配置就直接按我电脑上deepseek harness的来，一路上都不要问我，最后告诉我在哪就行。我最后需要看到通过桌面创建快捷方式能打开Pi web并能成功对话，并且清除一切残留你的任务才算完成。
+</code></pre>
+<blockquote>
+<p>dsh和API还没有的看上一期教程</p>
+</blockquote>
+<h3 id="远程控制">远程控制</h3>
+<ul>
+<li>介绍：通过内网穿透等方法将不在同一局域网的设备连接并操控，也是联机的常用方法，不涉及翻墙。这样你就能通过手机去操控电脑上的agent，上课前让agent跑一下任务，下课后就能看到结果然后调整，或者上班间隙想让ai跑点任务，非常方便。这下子科研和上课两不误了。</li>
+<li>原理：内网穿透，通过cloudflare或者别的方式，生成一条链接，你在手机或者平板上访问就行，操作的是你的电脑。刚好Pi Web是开放端口的，就不用特别的协议了。</li>
+<li>操作方法：让ai给你配置，市面上有很多内网穿透工具</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/32a518fcdbb2be8051b9c7c0692f48626408f71457575a118766a9aced0d6d4e.webp 800w, blog-images/959bda1502a5b6da766cd2c76f77503cde9fc9cb8f55e07376c55810cbff3228.webp 1000w, blog-images/f7b4a4e349b7899fc938be161af1c352fe5d773745f63a04ea03faca57fb5d13.webp 1200w, blog-images/a8239d91a3d71abe84248215762bed688539ebbece4e2b9bf5d25a9a12084aa1.webp 1600w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/f25c023b1c58dfe876dcffeda945adbb8c55f6264f25960360ded478fc9e7d7b.png" alt="在平板上就能遥控电脑上的pi" loading="lazy" decoding="async" width="2000" height="1200" /></picture><figcaption>在平板上就能遥控电脑上的pi</figcaption></figure>
+<h2 id="prompt-well">Prompt well</h2>
+<h3 id="为什么要写好提示词">为什么要写好提示词</h3>
+<ul>
+<li>写好提示词是基本功，一段好的提示词不仅能更好的实现需求，还能减少token消耗，反之，许愿式的一句话会让模型猜很久，执行完之后和他说一万遍“这里不对，改一下”可能都做不出自己想要的东西。错误示范：</li>
+</ul>
+<pre><code>我要写本子，给我想几个研究方向，要顶级的
+</code></pre>
+<h3 id="如何写出好的提示词">如何写出好的提示词</h3>
+<ul>
+<li>基本公式：<code>Prompt = (Role) + Context + Instruction + Examples + Output Constraint</code></li>
+<li>Role（角色）：让ai玩角色扮演（可能和训练模型时给的提示词有关），比如“你是资深的国自然评审专家”。效果众说纷纭。</li>
+<li>Context（上下文）：背景等对该任务有用的信息，比如“我正在申报国自然青年项目，已有大学生与 AI 的多轮交互数据，可开展教学对照实验。”</li>
+<li>Instruction（指令）：给ai的直接指示，比如“你的任务是围绕“AI 辅助学习”，提出 3 个具有前沿性和原创性的研究方向。”</li>
+<li>Examples（示例）：你想要达到的大概效果是什么样，如“例如：AI 的苏格拉底式追问能否提升学生的知识迁移能力？”</li>
+<li>Output Constraint（输出约束）：ai最后需要交付什么结果，有什么要求。比如“以表格输出研究问题、创新点和验证方案，每个方向不超过 100 字，避免宽泛选题。”</li>
+</ul>
+<pre><code>你是资深的国自然评审专家。我正在申报国自然青年项目，已有大学生与 AI 的多轮交互数据，可开展教学对照实验。你的任务是围绕“AI 辅助学习”，提出 3 个具有前沿性和原创性的研究方向。例如：AI 的苏格拉底式追问能否提升学生的知识迁移能力？以表格输出研究问题、创新点和验证方案，每个方向不超过 100 字，避免宽泛选题。
+</code></pre>
+<blockquote>
+<p>提示词一般就在这个长度左右，但需要根据项目情况决定，具体问题具体分析。比如我已经把计划做好了，该约束的都在AGENTS.md中做好了，直接引用计划文件说执行也是完全可以的。</p>
+</blockquote>
+<h3 id="番外篇">番外篇</h3>
+<figure><picture><source type="image/webp" srcset="blog-images/dbbb6bd14ccff1a03ac467a136bff11480e10651ce6a85d994fb968fcdf6379f.webp 800w, blog-images/7d34db3352a0e57da559b71cee8d04feebb38caf2350ee9d6459ebf4dcf57505.webp 1000w, blog-images/19ebacad1781440c60dc89317e29a0bb4a340d6a09a3504e251f232bb51fe1ca.webp 1200w, blog-images/1270395bbc3857d599582037a0f903d4453cb3906850a228a72785e205c20e68.webp 1600w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/164910859cd0b6129236e24ac0b8b6de9687e438d06286e7490992b8c48017d4.png" alt="xqc的满屏垃圾PUA提示词（网友截图）" loading="lazy" decoding="async" width="1920" height="1080" /></picture><figcaption>xqc的满屏垃圾PUA提示词（网友截图）</figcaption></figure>
+<ul>
+<li>这事最近热度比较高，因为xqc本身不会用ai，直接语音疯狂压力，甚至拍视频给ai演示动作，结果反而很好。实际上说了一个事是我们必须给ai足够的上下文（但是不像他这样最好），像这种“做到最好”的这种广泛的提示词没什么意义。详情见<a href="https://www.bilibili.com/video/BV1TsUgz2ER4">【合订本】xQc最癫狂的Vibe Coding名场面合集】</a></li>
+</ul>
+<h2 id="skill-it">SKILL it</h2>
+<h3 id="你是否需要技能">你是否需要技能</h3>
+<ul>
+<li>SKILL可以简单理解为把常用的一些话给存下来方便复用</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/279ed3884de4a3131ddd7b81ba020b3284cc55d4a6bb49829355cf4bcd20e6a1.webp 748w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/c89d59ebd8b3ee5c33ae16e096cc6fa14d0fa506d6aee03ca0d8c99b55e2b85b.png" alt="调用SKILL时，相当于先输入了这一段提示词" loading="lazy" decoding="async" width="748" height="351" /></picture><figcaption>调用SKILL时，相当于先输入了这一段提示词</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/17e5a377b3af599cc7304a97d98fe3206528d55fb5d268e5a60c1bc587cef832.webp 782w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/bdaccfa7cf04385bf674c8d446161b4b9eff5c40b17ec97d6419c87df685b90c.png" alt="然后再把技能正文输进上下文" loading="lazy" decoding="async" width="782" height="679" /></picture><figcaption>然后再把技能正文输进上下文</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/72b60254ea3c23ea7b4e4981c75ac7ad4ea97a55a13d727de9db5709bf66d66b.webp 800w, blog-images/3a8cfc8473ca984271a102cdaa70c74a8dee56e5b1d32e4a21742b00d2c9f1c3.webp 1000w, blog-images/0dca9d1af1854263b22f8a3e53599e813acd9d8ff94023b7de7a14f49148d893.webp 1288w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/570f26441b3d80e65605ee932ac31d8282e8ba690f98f2ce5580e388df95b1fd.png" alt="在完整历史中可以看到技能正文的注入" loading="lazy" decoding="async" width="1288" height="749" /></picture><figcaption>在完整历史中可以看到技能正文的注入</figcaption></figure>
+<ul>
+<li>除了单纯的提示词，SKILL还可以有附属文件，如<code>assets</code>, <code>references</code>, <code>scripts</code>等</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/7f89612835330d4d6e6f9ceee9a81a47bb78439fc0cd08ac8e39206cdb1b2cb2.webp 753w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/dd4c492f8b780568999f076a9fe5ab808aa45276012207a7c0a749de1c6e58ec.png" alt="所以说SKILL是个文件夹，不只是SKILL.md" loading="lazy" decoding="async" width="753" height="574" /></picture><figcaption>所以说SKILL是个文件夹，不只是SKILL.md</figcaption></figure>
+<h3 id="把工作流变成skill">把工作流变成SKILL</h3>
+<ul>
+<li>
+<p>你的工作流就可以变成SKILL，比如说做一个文献检索做成SKILL，把自己的经验交给ai以得出更好的结果等。AI自己也可以生成SKILL，但有研究显示，纯AI生成的SKILL对表现没有提升。<a href="https://arxiv.org/abs/2602.12670">SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks</a></p>
+</li>
+<li>
+<p>具体内容需要实践，每个人的工作流都不相同，这也是开源的SKILL不能直接拿来用的原因。模型会一直切换，但沉淀下来的SKILL却可以“永葆”下去，所以说会做SKILL很重要</p>
+</li>
+</ul>
+<h3 id="开荒期skill">开荒期SKILL</h3>
+<ul>
+<li><a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md">grilling</a>是对齐需求的，能一直用。</li>
+<li><a href="https://github.com/obra/superpowers">superpowers</a>包含了一组技能，如brainstorming, specify, writing-plan, execute_plan等。先把这套方法融入自己的工作流，之后就可以把这部分抽象出来了，superpowers太重了，掌握之后反而是障碍，尤其是简单任务。安装方法如下：</li>
+</ul>
+<pre><code>pi install git:github.com/obra/superpowers
+</code></pre>
+<h2 id="make-agentsmd">Make AGENTS.md</h2>
+<h3 id="什么内容该写入agentsmd">什么内容该写入AGENTS.md</h3>
+<ul>
+<li>如果说SKILL是根据工作流去设计，主打的是灵活，能根据不同任务切换。那么AGENTS.md就是一些长期的约束，以及不同任务需要共用的内容，主打一个稳定。</li>
+<li>AGENTS.md不是一天建成的。不要想着一开始就把它写好，可以从要纠正的错误开始，比如说“不要生成残留文件”等等</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/701dbef9ecbec9b9ba12730b71fea40ba95650c15e361d5c20dd36416f92829c.webp 872w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/4fc7d4d525f2b692766546f345b4db6bccb4a01c477d59080343838a3b9cb237.png" alt="这是我写的一个AGENTS.md，可以根据你的项目自己写" loading="lazy" decoding="async" width="872" height="595" /></picture><figcaption>这是我写的一个AGENTS.md，可以根据你的项目自己写</figcaption></figure>
+<h3 id="agentsmd该放在什么位置">AGENTS.md该放在什么位置</h3>
+<ul>
+<li>AGENTS.md的位置很灵活，但我认为大致可以分为全局级和项目级。</li>
+<li>放在harness根目录下的是全局级，该harness的所有会话都遵循这个约束。<code>~</code>是用户根目录，查一下<code>windows用户根目录</code>在哪</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/3b2c5813cafa3c881e115105fdf15e395c34142e9cc641a354d1be2aa2437c9a.webp 800w, blog-images/0bd6e90415a07ab56fd911001dc0983801b26ce458714bfb68027592cb0ac2bb.webp 1000w, blog-images/55c56abea1297ec71b3af5aabeeb931b3003cb86f649a75b1620ed4abdd258a7.webp 1200w, blog-images/6c2f7a74563906e830b38e83682c5ce3df85452ae48fdf14e18a458e1600aa0b.webp 1361w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/cfb4894a2c28431edc033da7c9af8cc6695f0e40374548fb698618195463ccb2.png" alt="全局级AGENTS.md，放在" loading="lazy" decoding="async" width="1361" height="967" /></picture><figcaption>全局级AGENTS.md，放在`~/.pi/agent/`</figcaption></figure>
+<ul>
+<li>项目级的就放在工作区对应的文件夹根目录，只有在工作区的会话才会加载这个AGENTS.md</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/3c27ab9427da6795e5562295a70e76dff6408df7eabf1c368d90a11508793c50.webp 811w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/af512e99b541f591fc2d882d9db609fba1f583f163df2b1e01679fa61ab6487f.png" alt="项目级AGENTS.md，放在" loading="lazy" decoding="async" width="811" height="445" /></picture><figcaption>项目级AGENTS.md，放在`···/项目文件夹/`</figcaption></figure>
+<h3 id="渐进式披露">渐进式披露</h3>
+<ul>
+<li>你不需要让ai一下子看全部AGENTS.md，而是按照任务需求去拆分，总AGENTS.md做目录，对应任务再看对应的分AGENTS.md。具体实践中根据自身情况去设计</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/6ebd4e84b8546e5f6932cfac865db59160df4a9941d93442b97429a955941899.webp 708w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/8261d81e6a80e7df15ac944edd21d9875221d21c95e390e7ef36cb047df18c5b.png" alt="总AGENTS.md是harness本来就会注入的，做成目录就行" loading="lazy" decoding="async" width="708" height="428" /></picture><figcaption>总AGENTS.md是harness本来就会注入的，做成目录就行</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/f79b00f46a44bea33dd15e60eccc38a14ebe0ea4e4d5439c28f02092bb96cfa8.webp 858w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/8343a9e51aeb40b877c1b4772b968b6f6a3487663d1bd16faf7f5d968908a987.png" alt="等到对应任务再看对应的分AGENTS.md" loading="lazy" decoding="async" width="858" height="669" /></picture><figcaption>等到对应任务再看对应的分AGENTS.md</figcaption></figure>
+<h2 id="grill">Grill</h2>
+<h3 id="介绍">介绍</h3>
+<ul>
+<li>通过向用户提问来对齐需求。你的提示词永远不可能表达出你的真实需求，就算提示词写的足够好，也会漏掉一些细节，这些细节不会因为你不知道就默认做好，平时都是ai帮你决定。</li>
+</ul>
+<h3 id="使用方法">使用方法</h3>
+<ul>
+<li>安装：下载并安装<a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md">grilling</a>。Pi不自带提问工具，建议提前安装，体验更佳。<code>设置&gt;插件&gt;添加插件&gt;（全局级）输入npm:@agegr/pi-ask-user &gt;安装</code></li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/aa8100f9d42c45d7b1c3865747f3a344a4edc25e4defff6cb24caa3c6bdf769d.webp 800w, blog-images/0e2233900bab73c8a7b41448e3bec4b00bdc766e08cb26b04cdc253f2cbd9048.webp 1000w, blog-images/328b9f860b5bbeb61cffc89fc97da7e28c0330a15a06cf7d9338f55e97468a73.webp 1234w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/4574c2b1d95e5048f7326a22597385e4bf0618a87f00a40b3dec5293a3d4c2cd.png" alt="在Pi Web中安装ask_user工具，让ai能用专门GUI提问你" loading="lazy" decoding="async" width="1234" height="622" /></picture><figcaption>在Pi Web中安装ask_user工具，让ai能用专门GUI提问你</figcaption></figure>
+<ul>
+<li>使用：会话中直接说“调用grilling并使用提问工具对齐需求”。该方法很灵活，你可以在各种场景都应用</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/12abf11899fe0e3dae9d01a3f3fd0011bf4ef8cee9d8f86445467fcc16e1051e.webp 800w, blog-images/596431a9f3db4a8f1e0714072cc5b364962c9aeb481cd3b5ed07e8edba9b9391.webp 1000w, blog-images/5ee4df7d604e169bd923c2281fa147a86aa179138e82334b9230409a8c59e660.webp 1200w, blog-images/2f5411b46239d1e3a037fffb640067b14c2db9c1261c54d35f92ca2a92f05177.webp 1450w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/3092896ef2596aab83aeb4fab529ab66d0b9f902cedf5122641d3f1ed6dd80c9.png" alt="其实对话里提到技能名就能自动触发了" loading="lazy" decoding="async" width="1450" height="589" /></picture><figcaption>其实对话里提到技能名就能自动触发了</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/03c69ff7f00009ad1bfac32ba26aaf1053903254183bb37becaf04a8a289cba3.webp 800w, blog-images/3282cd68fe576c28a3912a9cb4b00cdaf8ba50d2558431e7c935dc823a9481b5.webp 1000w, blog-images/b20962890f7dd11ca09b5502c33aa47714eb12607463cda45a299d22454398ef.webp 1264w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/a232f43cb60d54a55dc6930ae0ae7a6fbe85b0c17f664838b424a466da2605e1.png" alt="提问工具有专门GUI" loading="lazy" decoding="async" width="1264" height="1460" /></picture><figcaption>提问工具有专门GUI</figcaption></figure>
+<h3 id="局限性">局限性</h3>
+<ul>
+<li>讨论是在会话中，如果不形成文档，新的会话就会忘了你的决定。所以要把关键信息落盘</li>
+</ul>
+<blockquote>
+<p>grill贯穿全流程，几乎各个环节都能用他。使用ai本质上就是要实现自己的需求，但单靠你那点提示词是不够的，所以他会自己发挥，有可能就越离越远，grilling这个技能让每个分叉处都询问我们的意见，让我们做关键的决策，所以我们脑子里边有东西是最重要的。</p>
+</blockquote>
+<h2 id="plan">Plan</h2>
+<h3 id="介绍-1">介绍</h3>
+<ul>
+<li>先做方案再执行。上下文的质量和长度影响模型表型，但没有上下文模型就无法理解你的需求，这个矛盾下我们可以把原本的执行过程解耦一个计划阶段出来，这一般对应了harness的计划模式或者用SKILL让ai生成计划。</li>
+</ul>
+<h3 id="使用方法-1">使用方法</h3>
+<ul>
+<li>计划模式：不同harness的处理方式不同，Claude Code的计划模式是一套复杂的工作流，可从其<a href="https://github.com/claude-code-best/claude-code">泄露的源码</a>中窥见一二。Codex的计划模式相对轻量，而且是原地执行，感觉比较废物。Claude Science的Plan-first是做一个结构化的json，搭配较重的流程控制。</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/78aa9f535f11a8e4f7c532c8d1cb0df30122a30c00195349bf1209206a17bb5e.webp 800w, blog-images/505e3941424ac5d264c88d04ea4f1b73a28843723b75b4042fadacf6f59f6453.webp 1000w, blog-images/11cbd416ebe478f55e25eabcb2338d3ec09df6511f4951a10d4602e270050c6a.webp 1189w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/a87adac8c7d49e6c5b6ad5890e76d71d5268cd8c67102300796c5f7dda8d7c3e.png" alt="部分harness自带计划模式" loading="lazy" decoding="async" width="1189" height="490" /></picture><figcaption>部分harness自带计划模式</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/6fc9e894e54ef3d7682528da99c49b73a65f32debea5c6f2219ea5e8c2c1e523.webp 800w, blog-images/50876aca6a6c0b4c466f98088a574a8d88fcf9e66b0a1d2eccec4859c7f1388c.webp 1000w, blog-images/59af107865b318237454b564ff4002b024d9efeadaecb98810178c014e62d590.webp 1200w, blog-images/5ac68cddc1fe43aca5c900724f7858d5d7d895b4b16f822909c32d9da6eca857.webp 1457w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/f31521819f6facb2757a9b32d7885946a25d61b5bb7f603014fa7b2791175a82.png" alt="不同harness的计划模式方式不同" loading="lazy" decoding="async" width="1457" height="1288" /></picture><figcaption>不同harness的计划模式方式不同</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/1844716be70770f27d37f928b84ba7e27a34577825eb6de12cc84f4a8348dbef.webp 800w, blog-images/fc860068664804ec199418b9f666d04b3980adfce7432b9ac9ea4d3fd9e5ed44.webp 1000w, blog-images/ef5434f8da1a4cfbdeb0a0ef0c3331716681480396765fd0615b4ded3333b2a9.webp 1200w, blog-images/3c41bb2f630646ff0d0620001f93019edb95851ba4ea99dce06626c68350293d.webp 1457w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/1fe1cf584378d3958f30e5ec965f4942f4f10838c050d313cdfd5eccf4f112ae.png" alt="右边这个就是他做的计划了，同意之后会在当前会话直接执行" loading="lazy" decoding="async" width="1457" height="1288" /></picture><figcaption>右边这个就是他做的计划了，同意之后会在当前会话直接执行</figcaption></figure>
+<ul>
+<li>Skill：有的harness是没有计划模式的，比如Pi,它就需要用Skill去实现类似的效果，但这也更加的灵活。我也根据Claude Code的计划模式做了Pi的计划skill，先把计划文件生成到本地，需要调整的可以自己手动改或让ai继续改，确定后开干净的新会话去执行。</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/b474be246d71b1c8ba47785891aeec9ba80b98fb52515bac88f94a1986f03502.webp 800w, blog-images/f70041a12723d3058d5470ab82cf44d8aa7ac144420837fe2c72cdca7e2423ad.webp 1075w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/3f53999c43580c503168c38b9134cc779fa4d49fd14810ea80f3f15e9a75a020.png" alt="可以先把计划做出来" loading="lazy" decoding="async" width="1075" height="551" /></picture><figcaption>可以先把计划做出来</figcaption></figure>
+<figure><picture><source type="image/webp" srcset="blog-images/54ccb90affb9eceb32e091275d97bb2d489700ad99ad3df4e950795570fd1f2e.webp 800w, blog-images/cb672ca2a9c359594bff93b1b24a10a2799c29dfca3f0b8c5a70ffae146ac7ec.webp 1000w, blog-images/aed4253ac63af817040af624463b0775065724788fa2da9fae5c71e76296959e.webp 1200w, blog-images/1b84253c6a9a5bd58ed56a6fdab6c97a2e7208eefeec3057356634d9925ce571.webp 1401w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/2d66ebf8425b41146789b4075c75c912e74dbd82af5156450e985797e04d2363.png" alt="再单开一个干净会话去执行" loading="lazy" decoding="async" width="1401" height="551" /></picture><figcaption>再单开一个干净会话去执行</figcaption></figure>
+<h3 id="局限性-1">局限性</h3>
+<ul>
+<li>计划中要保留一定的上下文，计划之后执行不能百分百的实现你的需求</li>
+</ul>
+<blockquote>
+<p>计划其实是上下文工程的产物，为了把模型表型发挥的更好，把前期调查的那部分上下文给解耦出来做成计划，以后执行只要按着计划来就行，不用再读取不必要的信息。所以业界一直有一种做法是让大模型做计划，小模型去执行，很显然Codex这种生成计划就原地执行的达不到这个效果。所以我喜欢把<code>做计划</code>做成skill，就能新开会话去执行了而且省下一次“只生成不执行”的token。但我执行还是让大模型去做主代理，小模型做子代理，防止计划也跑偏。</p>
+</blockquote>
+<h2 id="sdd">SDD</h2>
+<h3 id="介绍-2">介绍</h3>
+<ul>
+<li>规格驱动开发。用规格文档（spec）去控制ai的方法。</li>
+<li>把你的需求全部变成文档，规格需要设计得让你能控制开发而不是变成形式工程，所有grill最终都要落盘到规格，所有的执行都是为了实现规格，所有的计划都是围绕规格设计。</li>
+<li>内容形式不限，要根据开发类型去自定义。</li>
+<li>该方法是核心，可以串联其他的方法</li>
+</ul>
+<blockquote></blockquote>
+<h3 id="使用方法-2">使用方法</h3>
+<ul>
+<li>人工维护。创建spec文件夹和spec文件，具体内容格式根据你的需求做自定义，不知道就从markdown开始。把描述写入spec，大的项目建议做主规格和分规格，如综述的各个部分就建议做成各个分规格。</li>
+<li>SKILL：<a href="https://github.com/Fission-AI/OpenSpec">OpenSpec</a>、<a href="https://github.com/github/spec-kit">Speckit</a>、<a href="https://github.com/obra/superpowers">Superpowers</a> 前期可以试试，看看成熟的SDD是怎么运行的，但这些SKILL的运行流程太重了，所以我把一些核心的概念抽象出来了，比如规格这种。</li>
+</ul>
+<blockquote>
+<p>plan、spec、AGENTS.md、prompt、skill（单说内容）有什么区别，这些其实都是输入模型的东西，模型本身不会因为这个东西叫AGENTS.md就格外遵循他。我认为这些概念都是上下文在不同层面的解耦产物，长期不动的放AGENTS.md，主要内容就放spec，具体怎么做的就放plan，一些常用的话就打包成skill，看情况调用，主打一个灵活，prompt就是共用的就放全局，项目独有的就放项目级。如果非得起个名字的话就叫文档吧，在模型看来这些是上下文，在你看来就是文档，通过文档去控制ai。其实现实生活大家早就在用了，只是ai不用补材料而已。</p>
+</blockquote>
+<h3 id="局限性-2">局限性</h3>
+<ul>
+<li>需要你具备维护能力并且持续维护，不管就会腐化，<code>用户-需求-实现</code>要真正的三点一线</li>
+</ul>
+<blockquote>
+<p>项目开发的基本过程：Grill-Spec-Plan-Exec(Multi-Agent+Loop) 。我认为这是驾驭ai的关键，以spec为中心之后，任何行动都能迭代，而不至于被“遗忘”了或者说做无用功。但维护spec不是一个轻松的活，首先你得能看懂你的spec，其次你能通过调整spec去调整结果，如果不行这就是块死皮，要尽快改成你能掌控的方式。</p>
+</blockquote>
+<h2 id="loop">Loop</h2>
+<h3 id="介绍-3">介绍</h3>
+<ul>
+<li>把执行过程变成一个环路，比如在执行结束前加入检查机制，设定一个结束标准让ai达到了才能结束，否则根据不足之处继续执行。因为就算做了计划，也不一定真的执行到位了，其实就算loop了也不一定执行到位，更别说不loop了。检查的可以是别的智能体，也可以是你，但不建议让他自己检查，容易”自我满足“</li>
+</ul>
+<h3 id="使用方法-3">使用方法</h3>
+<ul>
+<li>手动写入：“润色论文语言，直到没有AI SLOP”。但一般是配合多智能体一起用的，比如说派审核智能体去检查并回报结果给主代理，然后继续编排、执行和审核，直到没问题为止（结束标准要认真设置）。</li>
+<li>Goal或者Persistent(Codex专属)：“/Goal 润色论文语言，直到没有AI SLOP”或者开Persistent持续模式（Codex）</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/e4d3eabef487596eddda1c21ac16e615cd32678e41cc801dce4948bc2441c1d7.webp 800w, blog-images/7352081e02682500b75bfc41e9fc65f59cbae13451d3bb4d873c5db339928ff8.webp 1000w, blog-images/0cee37840db81acc6bfd263d6fa09dd0a46f386167c61af0c41d47d343e9169a.webp 1200w, blog-images/46430287a265276f03aff253428756953ffa0fe6c62dd29786e7fc4f9b6c8509.webp 1504w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/d6e0a184da35f61859f989e7407525d3cd63fa5c7ae89a856f3922c80e2b5b64.png" alt="大概是这样，但其实是错误示范，结束标准的设置对结果影响很大" loading="lazy" decoding="async" width="1504" height="506" /></picture><figcaption>大概是这样，但其实是错误示范，结束标准的设置对结果影响很大</figcaption></figure>
+<h3 id="局限性-3">局限性</h3>
+<ul>
+<li>结束标准的选择影响loop质量，比较消耗token</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/78b29f3848af26f45af0dd2b3a0bced0b9ec4d92cb3ffe0fc8a56660a7165f26.webp 776w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/e0931bca38eca8498ff18c7bad1c411f578a59155b3ac7ca565974d018c23a2c.png" alt="loop了三个钟头" loading="lazy" decoding="async" width="776" height="372" /></picture><figcaption>loop了三个钟头</figcaption></figure>
+<blockquote>
+<p>你可以在任何时候loop，但重要的是验收的标准（结束标准），标准不正确的loop没有任何意义，反而只会让模型越来越偏离需求，甚至陷入死循环。但如果你的标准设对了，你偶尔还能当几回“审核子代理”，那模型表现就会特别好。</p>
+</blockquote>
+<h2 id="multi-agent">Multi-Agent</h2>
+<h3 id="介绍-4">介绍</h3>
+<ul>
+<li>让多个智能体一起完成任务，比如把当前ai作为主代理，让他自己派出多个子代理（智能体又称代理），常和多种方法联动。</li>
+<li>Claude Code预设了三种子代理，General purpose、Explore和Plan负责不同的场景，计划模式会派出Plan子智能体会探索工作区然后设计计划，Explore是纯探索项目用的，General purpose是通用子代理，我们也可以自己设置子代理的系统提示词。</li>
+<li>Pi不自带子智能体功能，但Pi Web自带，启用就好</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/ca0157080e04cae0bedb2e429b9f88ff677baaeece7538e377b02671be0386b2.webp 800w, blog-images/9528c69d2dc9d99cb5a4f62049a2a30b6af2b6d0c591dde8a1b02c6f16ef51a2.webp 1000w, blog-images/b29742536225b18d153db3738e492f34b574af48ea8fc3f198fbe5e2caafc91f.webp 1200w, blog-images/513cae88602ace624f0ee6dfa07a1548fdddb41f0725636fde0b53d0d389519e.webp 1600w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/94d717fb4f29b328ba23e3370bfb60bc606379495eb420f490c62c7625941e8c.png" alt="Pi Web的多智能体" loading="lazy" decoding="async" width="1618" height="1264" /></picture><figcaption>Pi Web的多智能体</figcaption></figure>
+<h3 id="使用方法-4">使用方法</h3>
+<ul>
+<li>手动输入：“执行计划，多智能体协同完成。你作为主代理负责编排和审阅，派deepseek-flash负责阅读等脏任务，kimi-k3.1pro负责具体执行，执行结束后派kimi-k3.1pro审核执行结果并回报问题给你，你根据问题继续编排，直到没有问题”</li>
+</ul>
+<figure><picture><source type="image/webp" srcset="blog-images/9a08de929db9fcd7f014de9103eaf01cbeea1f5095c03c53abef974aa5fd04fe.webp 627w" sizes="auto, (max-width: 52rem) 90vw, 49rem"><img src="blog-images/260861451d3cce8a5875747a390e5747ea1ce1461df958457ae9c8deeec9c403.png" alt="多智能体和Loop联动" loading="lazy" decoding="async" width="627" height="523" /></picture><figcaption>多智能体和Loop联动</figcaption></figure>
+<blockquote>
+<p>多智能体几乎是每个项目都必须的，因为你无法在一个会话一个智能体有限的高智力300K上下文条件下把你的需求实现，甚至一个计划都执行不完。而且模型的特长和成本是不一样的，像GPT后端最强，Claude审美最好，Gemini写作最强，大肥鱼又平又零适合干脏话，这些模型系列下又有不同模型，比如sol也是力工模型</p>
+</blockquote>
+<h2 id="项目结构">项目结构</h2>
+<h3 id="推荐">推荐</h3>
+<ul>
+<li>推荐项目采用标准化的架构</li>
+</ul>
+<pre><code>.git/ 存放git文件，用于版本控制。需要git初始化才有
+.agents/ 放skills等内容，项目级的skill就放这里
+cache/ 存放所有的临时文件
+docs/ 存放各个分约束
+sdd/ 存放开发文件，如spec、plan等
+src/ 存放项目主体文件
+tools/ 存放所有用到的代码等包
+AGENTS.md 总约束（目录）
+</code></pre>
+<h2 id="学习更多">学习更多</h2>
+<h3 id="生成式软件工程南京大学">生成式软件工程【南京大学】</h3>
+<ul>
+<li><a href="https://b23.tv/YS1pK6j">https://b23.tv/YS1pK6j</a></li>
+</ul>
+</div>
+      <p class="signoff"><a class="email" href="mailto:granulomacode@126.com">granulomacode@126.com</a></p>
+    </article>
+    <footer><a class="back" href="index.html"><span class="arrow" aria-hidden="true"></span>返回首页</a></footer>
+  </main>
+  
+  <script>if (location.protocol !== 'file:') {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('home-cache.js', {updateViaCache: 'none'}).catch(() => {});
+    }
+    // 浏览器从前进/后退缓存恢复时不会产生导航请求。
+    addEventListener('pageshow', event => {
+      if (event.persisted) location.reload();
+    });
+  }</script>
+</body>
+</html>

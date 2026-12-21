@@ -170,6 +170,7 @@ button, input, select, textarea, pre, code { font-family: inherit; }
 .title-block, .prose { grid-column: 2; }
 .title-block { width: fit-content; max-width: 100%; padding-bottom: clamp(1.8rem, 3.1vw, 2.7rem); }
 .title-block h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.32; }
+.title-block h1.long { font-size: clamp(1.5rem, 2.25vw, 2.1rem); }
 .dedication { margin-top: .45rem; text-align: center; }
 .signoff { grid-column: 2; margin-block: 2.5rem .5rem; text-align: center; }
 .dedication, .email {
@@ -306,6 +307,7 @@ footer { margin-block: 3.5rem 2rem; padding-top: 1.2rem; border-top: 2px dotted 
   .with-chapters { display: block; }
   .title-block { padding-bottom: 1.35rem; }
   .title-block h1 { font-size: clamp(1.45rem, 7.4vw, 2.65rem); }
+  .title-block h1.long { font-size: clamp(1.1rem, 5vw, 1.9rem); }
   .outline { position: static; max-height: 34svh; margin-bottom: 1.8rem; padding-top: 0; border-bottom: 2px dotted var(--line); }
   .chapters-head { padding-bottom: .55rem; }
   .chapters { padding-top: .4rem; }
