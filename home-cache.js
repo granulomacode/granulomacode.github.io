@@ -1,4 +1,4 @@
-const publishedPaths = ["2026-12-19-method.html", "2026-12-17-agent.html"];
+const publishedPaths = ["2026-12-21-drawing.html", "2026-12-19-method.html", "2026-12-17-agent.html"];
 // publishedPaths 由 build.py 生成。仅处理本站发布的 HTML，图片由浏览器按内容哈希缓存。
 const home = new URL('./', self.location).href;
 const pages = new Set([home, home + 'index.html', ...publishedPaths.map(path => new URL(path, home).href)]);
